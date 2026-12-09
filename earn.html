@@ -89,6 +89,16 @@ td{font-size:14px !important}
   .stat b{font-size:22px !important}
   h1{font-size:28px !important}
 }
+
+/* ---- fix 10 Dec 2026: narrow-screen nav + tables (try-it bug) ---- */
+@media(max-width:900px){
+  .nav-in{flex-wrap:wrap;height:auto;min-height:56px;padding:8px 12px;gap:10px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap}
+  .nav-right{margin-left:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  thead,tbody,tr{display:table;width:100%}
+}
 </style>
 </head>
 <body>
@@ -104,7 +114,7 @@ td{font-size:14px !important}
   <div class="summary" id="summary"></div>
   <div class="card">
     <h3 style="margin-top:0">Stake a coin</h3>
-    <div class="field"><label for="stakeCoin">Coin (only coins you hold in this demo can be staked)</label><select id="stakeCoin"></select></div>
+    <div class="field"><label for="stakeCoin">Coin (only coins you hold in this demo can be staked)</label><select id="stakeCoin"><option value="" disabled>Loading your holdings…</option></select></div>
     <div class="field"><label for="stakeAmt">Amount to stake</label><input id="stakeAmt" type="number" min="0" step="any" placeholder="e.g. 1.5"></div>
     <p><button class="ghost primary" id="stakeBtn">Stake now</button> <span class="note" id="stakeAvail"></span></p>
     <div class="msg" id="msg"></div>
@@ -170,7 +180,8 @@ function render(){
   stakes.forEach(s=>{const c=coinById(s.coin);if(!c)return;stakedVal+=s.qty*c.current_price;rewardsVal+=earned(s)*c.current_price;});
   $('summary').innerHTML='<div class="stat"><span>Total staked (AUD)</span><b>'+money(stakedVal)+'</b></div><div class="stat"><span>Rewards earned so far</span><b class="up">'+money(rewardsVal)+'</b></div><div class="stat"><span>Open stakes</span><b>'+stakes.length+'</b></div><div class="stat"><span>Cash (AUD)</span><b>'+money(acct.cash)+'</b></div>';
   const held=coins.filter(c=>{const p=acct.positions[c.id];return p&&p.qty>0;});
-  $('stakeCoin').innerHTML=held.length?held.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' ('+esc(c.symbol.toUpperCase())+') — holding '+qtyFmt(acct.positions[c.id].qty)+'</option>').join(''):'<option value="">No coins held yet — buy one in Trade first</option>';
+  if(!coins.length){$('stakeCoin').innerHTML='<option value="" disabled>Loading your holdings…</option>';}
+  else $('stakeCoin').innerHTML=held.length?held.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' ('+esc(c.symbol.toUpperCase())+') — holding '+qtyFmt(acct.positions[c.id].qty)+'</option>').join(''):'<option value="">No coins held yet — buy one in Trade first</option>';
   updateAvail();
   $('stakes').innerHTML=stakes.length?'<table><thead><tr><th>Coin</th><th class="num">Staked</th><th class="num">APY</th><th class="num">Rewards earned</th><th class="num">Value (AUD)</th><th></th></tr></thead><tbody>'
     +stakes.map(s=>{const c=coinById(s.coin);if(!c)return '';const e=earned(s);return '<tr><td><div class="coin"><span class="ic">'+esc(c.symbol.slice(0,1).toUpperCase())+'</span><div><div>'+esc(c.name)+'</div><div class="sym">'+esc(c.symbol)+'/AUD</div></div></div></td><td class="num">'+qtyFmt(s.qty)+' '+esc(c.symbol.toUpperCase())+'</td><td class="num">'+apyFor(s.coin).toFixed(1)+'%</td><td class="num up">+'+qtyFmt(e)+' '+esc(c.symbol.toUpperCase())+' ('+money(e*c.current_price)+')</td><td class="num">'+money((s.qty+e)*c.current_price)+'</td><td style="text-align:right"><button class="ghost" onclick="unstake('+s.id+')">Unstake</button></td></tr>';}).join('')+'</tbody></table>'
@@ -187,6 +198,7 @@ function stake(){
   const pos=acct.positions[id];
   if(!pos||amt>pos.qty+1e-12){showMsg('You only hold '+qtyFmt(pos?pos.qty:0)+' '+c.symbol.toUpperCase()+'.',true);return;}
   const left=pos.qty-amt;if(left<1e-9)delete acct.positions[id];else acct.positions[id]={qty:left,avg:pos.avg};
+  acct.history.unshift({t:Date.now(),side:'STAKE',id:id,name:c.name,sym:c.symbol,qty:amt,price:c.current_price,total:amt*c.current_price,kind:'STAKE'});
   stakes.unshift({id:Date.now(),coin:id,qty:amt,t:Date.now()});
   saveAcct();saveStakes();$('stakeAmt').value='';showMsg('Staked '+qtyFmt(amt)+' '+c.symbol.toUpperCase()+' at '+apyFor(id).toFixed(1)+'% APY (demo — rewards are simulated).');render();
 }
@@ -194,6 +206,7 @@ function unstake(id){
   const s=stakes.find(x=>x.id===id);if(!s)return;const c=coinById(s.coin);if(!c)return;
   const e=earned(s), total=s.qty+e;const pos=acct.positions[s.coin]||{qty:0,avg:0};
   const nq=pos.qty+total;acct.positions[s.coin]={qty:nq,avg:nq?((pos.avg*pos.qty)+(c.current_price*total))/nq:0};
+  acct.history.unshift({t:Date.now(),side:'UNSTAKE',id:s.coin,name:c.name,sym:c.symbol,qty:total,price:c.current_price,total:total*c.current_price,kind:'UNSTAKE'});
   stakes=stakes.filter(x=>x.id!==id);saveAcct();saveStakes();
   showMsg('Unstaked '+qtyFmt(total)+' '+c.symbol.toUpperCase()+' — '+qtyFmt(s.qty)+' staked + '+qtyFmt(e)+' rewards (demo).');render();
 }

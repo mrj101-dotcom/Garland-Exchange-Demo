@@ -55,6 +55,16 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 28px;color:var(--muted2);fo
 .live-clock{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;color:var(--muted);font-size:13px;font-weight:700}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:4px}
 @media(max-width:640px){button,.ghost{min-height:44px}h1{font-size:28px}}
+
+/* ---- fix 10 Dec 2026: narrow-screen nav + tables (try-it bug) ---- */
+@media(max-width:900px){
+  .nav-in{flex-wrap:wrap;height:auto;min-height:56px;padding:8px 12px;gap:10px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap}
+  .nav-right{margin-left:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  thead,tbody,tr{display:table;width:100%}
+}
 </style>
 </head>
 <body>
@@ -146,7 +156,9 @@ function render(){
   const bTot=buys.reduce((s,h)=>s+h.total,0), sTot=sells.reduce((s,h)=>s+h.total,0);
   let holdVal=0,cost=0;
   Object.entries(acct.positions).forEach(([id,pos])=>{const x=coinById(id);if(x&&pos.qty>0){holdVal+=x.current_price*pos.qty;cost+=pos.avg*pos.qty;}});
-  const unreal=holdVal-cost, total=acct.cash+holdVal, pnl=total-START;
+  let extNet=0;
+  (acct.history||[]).forEach(h=>{if(!h)return;if(h.kind==='DEMO-DEPOSIT')extNet+=h.total||0;else if(h.kind==='DEMO-WITHDRAW'||h.kind==='WITHDRAWAL')extNet-=h.total||0;});
+  const unreal=holdVal-cost, total=acct.cash+holdVal, pnl=total-(START+extNet);
   $('summary').innerHTML='<div class="stat"><span>Total portfolio</span><b>'+money(total)+'</b></div><div class="stat"><span>Cash (AUD)</span><b>'+money(acct.cash)+'</b></div><div class="stat"><span>Holdings value</span><b>'+money(holdVal)+'</b></div><div class="stat"><span>Profit / loss vs A$10,000</span><b class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+money(pnl)+'</b></div>';
   $('taxSummary').innerHTML='<p>Total buys: <b>'+money(bTot)+'</b> ('+buys.length+' trades) &nbsp;•&nbsp; Total sells: <b>'+money(sTot)+'</b> ('+sells.length+' trades)</p>'
     +'<p>Holdings cost base: <b>'+money(cost)+'</b> &nbsp;•&nbsp; Holdings value now: <b>'+money(holdVal)+'</b> &nbsp;•&nbsp; Unrealised gain/loss: <b class="'+(unreal>=0?'up':'down')+'">'+(unreal>=0?'+':'')+money(unreal)+'</b></p>'

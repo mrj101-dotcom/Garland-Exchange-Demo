@@ -87,6 +87,16 @@ td{font-size:14px !important}
   .stat b{font-size:22px !important}
   h1{font-size:28px !important}
 }
+
+/* ---- fix 10 Dec 2026: narrow-screen nav + tables (try-it bug) ---- */
+@media(max-width:900px){
+  .nav-in{flex-wrap:wrap;height:auto;min-height:56px;padding:8px 12px;gap:10px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap}
+  .nav-right{margin-left:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  thead,tbody,tr{display:table;width:100%}
+}
 </style>
 </head>
 <body>

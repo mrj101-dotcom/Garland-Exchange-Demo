@@ -8,6 +8,17 @@ A Binance-style crypto exchange template, built for Australia. Candlestick chart
 
 **Demo only. No real money, no real trading, no real wallets.** Every trade uses A$10,000 of virtual funds and is saved in the browser only.
 
+## Pricing — Billionaires Club, US$9,999 one-off, exclusive
+
+**US$9,999 one-off (about A$15,000) — Billionaires Club exclusive licence. One buyer only.**
+
+- **One buyer, one sale.** Once sold, this demo is taken off the market — it will not be sold again.
+- **Exclusive licence.** The buyer gets the Garland Exchange demo exclusively, rebranded to their name.
+- **Custom branding included.** We customise the name, colours and coins for the buyer.
+- **Design plan included.** The buyer also receives the Garland Exchange real-exchange design plan (planning document only — not a licence, and not a promise of a real exchange).
+- **What this is, honestly:** a front-end demo template only. Live CoinGecko AUD prices, candlestick charts, order book, Quick Trade, alerts, wallets, Earn and Tax & Reports — all with A$10,000 of virtual funds. It has **no backend, no matching engine, no KYC/AML, no custody and no real trading**. A real-money exchange needs licensing, KYC/AML, custody, security audits and ongoing compliance — none of which this template provides, and none of which are included in this price.
+- Enquiries: contact the seller to buy. Payment and delivery are agreed directly with the buyer; no sale is made through this repository alone.
+
 ## Navigation — every tab works
 
 No dead links: every nav item and tab goes somewhere real.

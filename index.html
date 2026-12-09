@@ -224,6 +224,16 @@ td{font-size:14px !important}
   .stat b{font-size:22px !important}
   h1{font-size:28px !important}
 }
+
+/* ---- fix 10 Dec 2026: narrow-screen nav + tables (try-it bug) ---- */
+@media(max-width:900px){
+  .nav-in{flex-wrap:wrap;height:auto;min-height:56px;padding:8px 12px;gap:10px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap}
+  .nav-right{margin-left:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  thead,tbody,tr{display:table;width:100%}
+}
 </style>
 </head>
 <body>
@@ -577,15 +587,22 @@ function jitterDemo(){if(!demoMode)return;coins.forEach(c=>{c.current_price*=1+(
 /* ---- candlesticks: aggregate the 7d sparkline, then synthesise intraday candles per timeframe ---- */
 function buildCandles(){
   const x=coinById(selectedId); if(!x||!x.sparkline_in_7d){candles=[];return;}
-  const pts=x.sparkline_in_7d.price;
-  const per={ '1m':1,'5m':2,'15m':4,'1h':8,'4h':16,'1d':28,'1w':56,'1M':84 }[timeframe]||8; /* short-term 1m–1h for in-and-out; long-term 1d/1w/1M for the big picture */
+  /* fix 10 Dec 2026: the 7-day sparkline made the 1h chart's first candle
+     open ~A$51k / low ~A$41k while the live price was ~A$75k. Only use the
+     most recent sparkline points, and clamp synthetic candles to within
+     30% of the live price so O/H/L can never look absurd. */
+  const pts=x.sparkline_in_7d.price.slice(-96);
+  const per={ '1m':1,'5m':2,'15m':4,'1h':2,'4h':4,'1d':8,'1w':16,'1M':24 }[timeframe]||2;
+  const px=x.current_price, lo=px*0.7, hi=px*1.3;
+  const clamp=v=>Math.min(hi,Math.max(lo,v));
   candles=[];
   for(let i=0;i<pts.length;i+=per){
     const slice=pts.slice(i,i+per); if(!slice.length)continue;
-    const o=slice[0], c=slice[slice.length-1], h=Math.max(...slice), l=Math.min(...slice);
+    const o=clamp(slice[0]), c=clamp(slice[slice.length-1]), h=clamp(Math.max(...slice)), l=clamp(Math.min(...slice));
     candles.push({o,h,l,c,v:Math.abs(c-o)/o*1000000+Math.random()*50000});
   }
   candles=candles.slice(-42);
+  if(candles.length)candles[candles.length-1].c=px;
 }
 function drawChart(){
   const x=coinById(selectedId); const cv=$('chart'); if(!x||!candles.length){return;}
@@ -622,8 +639,9 @@ function drawChart(){
   // last price line
   const last=candles[candles.length-1], ly=chartH-((last.c-min)/(max-min))*chartH;
   ctx.strokeStyle=last.c>=last.o?'#0ecb81':'#f6465d'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(0,ly); ctx.lineTo(W,ly); ctx.stroke(); ctx.setLineDash([]);
-  const hi=Math.max(...candles.map(c=>c.h)), lo=Math.min(...candles.map(c=>c.l));
-  $('chartMeta').innerHTML='<span>O <b>'+priceFmt(candles[0].o)+'</b></span><span>H <b>'+priceFmt(hi)+'</b></span><span>L <b>'+priceFmt(lo)+'</b></span><span>C <b>'+priceFmt(last.c)+'</b></span><span>Chg <b class="'+((x.price_change_percentage_24h||0)>=0?'up':'down')+'">'+pctFmt(x.price_change_percentage_24h||0)+'</b></span>';
+  const st=live[x.id]||{};
+  const hi=st.high24||Math.max(...candles.map(c=>c.h)), lo=st.low24||Math.min(...candles.map(c=>c.l)), op=st.open24||candles[0].o;
+  $('chartMeta').innerHTML='<span>O <b>'+priceFmt(op)+'</b></span><span>H <b>'+priceFmt(hi)+'</b></span><span>L <b>'+priceFmt(lo)+'</b></span><span>C <b>'+priceFmt(last.c)+'</b></span><span>Chg <b class="'+((x.price_change_percentage_24h||0)>=0?'up':'down')+'">'+pctFmt(x.price_change_percentage_24h||0)+'</b></span>';
   $('chartFoot').innerHTML='<span>Timeframe: <b>'+timeframe+'</b></span><span>Candles: <b>'+candles.length+'</b></span><span>Source: <b>'+(demoMode?'Demo A$ prices':'CoinGecko AUD')+'</b></span><span>Updated: <b>'+new Date().toLocaleTimeString('en-AU')+'</b></span>';
 }
 </script>
@@ -658,7 +676,7 @@ function render(){
   renderAccount(); renderBottom(); updatePreview();
 }
 function toggleWatch(id){watch.has(id)?watch.delete(id):watch.add(id);localStorage.setItem('garland_watch',JSON.stringify([...watch]));render();}
-function pick(id){selectedId=id;buildCandles();render();drawChart();renderBook();seedRecent();
+function pick(id){selectedId=id;try{localStorage.setItem('garland_pair',id);}catch(e){}buildCandles();render();drawChart();renderBook();seedRecent();
   $('limitPrice').value=(coinById(id)||{}).current_price||'';updatePreview();}
 
 /* ---- order book (demo, depth bars) ---- */
@@ -793,10 +811,20 @@ function cancelOrder(id){acct.orders=acct.orders.filter(o=>o.id!==id);saveAcct()
 
 /* ---- account / bottom tabs ---- */
 let bottomTab='orders';
+/* ---- fix 10 Dec 2026: withdrawals are not losses, demo deposits are not gains ---- */
+function adjustedStart(){
+  let net=0;
+  (acct.history||[]).forEach(h=>{
+    if(!h)return;
+    if(h.kind==='DEMO-DEPOSIT')net+=h.total||0;
+    else if(h.kind==='DEMO-WITHDRAW'||h.kind==='WITHDRAWAL')net-=h.total||0;
+  });
+  return START+net;
+}
 function renderAccount(){
   let holdTotal=0;
   Object.entries(acct.positions).forEach(([id,pos])=>{const x=coinById(id);if(x&&pos.qty>0)holdTotal+=x.current_price*pos.qty;});
-  const total=acct.cash+holdTotal, pnl=total-START;
+  const total=acct.cash+holdTotal, pnl=total-adjustedStart();
   $('balanceBtn').textContent='Balance: '+money(total)+' AUD';
   $('openCount').textContent='('+acct.orders.length+')';
   const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
@@ -821,8 +849,8 @@ function renderBottom(){
     let holdTotal=0,costTotal=0;
     const rows=Object.entries(acct.positions).map(([id,pos])=>{const x=coinById(id);if(!x||pos.qty<=0)return '';const v=x.current_price*pos.qty,cost=pos.avg*pos.qty,pnl=v-cost;holdTotal+=v;costTotal+=cost;
       return '<div class="hold" style="cursor:pointer" title="Click for '+esc(x.name)+' wallet detail" onclick="location.href=\'wallet.html?coin='+x.id+'\'"><span><b>'+esc(x.name)+'</b> <span class="sym">'+esc(x.symbol)+'/AUD</span><br><span class="note">'+qtyFmt(pos.qty)+' coins • avg '+priceFmt(pos.avg)+' • now '+priceFmt(x.current_price)+'</span></span><span style="text-align:right"><b>'+money(v)+'</b><br><span class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+money(pnl)+'</span><br><span class="note">View wallet →</span></span></div>';}).join('');
-    const total=acct.cash+holdTotal,pnl=total-START;
-    el.innerHTML='<p>Cash: <b>'+money(acct.cash)+'</b> &nbsp;•&nbsp; Holdings: <b>'+money(holdTotal)+'</b> &nbsp;•&nbsp; Total: <b>'+money(total)+'</b> &nbsp;•&nbsp; P/L: <b class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+money(pnl)+' ('+((pnl/START)*100).toFixed(2)+'%)</b> &nbsp;•&nbsp; Started: <b>A$10,000.00</b></p>'
+    const total=acct.cash+holdTotal,pnl=total-adjustedStart();
+    el.innerHTML='<p>Cash: <b>'+money(acct.cash)+'</b> &nbsp;•&nbsp; Holdings: <b>'+money(holdTotal)+'</b> &nbsp;•&nbsp; Total: <b>'+money(total)+'</b> &nbsp;•&nbsp; P/L: <b class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+money(pnl)+' ('+((pnl/adjustedStart())*100).toFixed(2)+'%)</b> &nbsp;•&nbsp; Started: <b>A$10,000.00</b> <span class="note">(withdrawals &amp; demo deposits excluded from P/L)</span></p>'
       +(rows||'<p class="note">No holdings yet — buy a coin above to start.</p>');
   }else if(bottomTab==='tax'){
     const buys=acct.history.filter(h=>h.side==='BUY'), sells=acct.history.filter(h=>h.side==='SELL');
@@ -852,8 +880,8 @@ function downloadCSV(){
   const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='garland-demo-trades.csv';a.click();
 }
-function demoDeposit(){acct.cash+=1000;saveAcct();render();showMsg('Demo deposit: A$1,000.00 virtual cash added.');}
-function demoWithdraw(){if(acct.cash<500){showMsg('Not enough virtual cash to withdraw A$500.',true);return;}acct.cash-=500;saveAcct();render();showMsg('Demo withdrawal: A$500.00 virtual cash removed.');}
+function demoDeposit(){acct.cash+=1000;acct.history.unshift({t:Date.now(),side:'DEPOSIT',id:'AUD',name:'Australian Dollar',sym:'AUD',qty:1000,price:1,total:1000,kind:'DEMO-DEPOSIT'});saveAcct();render();showMsg('Demo deposit: A$1,000.00 virtual cash added.');}
+function demoWithdraw(){if(acct.cash<500){showMsg('Not enough virtual cash to withdraw A$500.',true);return;}acct.cash-=500;acct.history.unshift({t:Date.now(),side:'WITHDRAW',id:'AUD',name:'Australian Dollar',sym:'AUD',qty:500,price:1,total:500,kind:'DEMO-WITHDRAW'});saveAcct();render();showMsg('Demo withdrawal: A$500.00 virtual cash removed.');}
 function resetAccount(){if(!confirm('Reset your demo account back to A$10,000.00 and clear all demo trades, holdings and orders?'))return;acct={cash:START,positions:{},history:[],orders:[]};saveAcct();render();showMsg('Demo account reset to A$10,000.00.');}
 
 /* ---- price alerts (demo, in-browser) ---- */
@@ -1031,7 +1059,7 @@ try{if(localStorage.getItem('garland_horizon')==='long')setHorizon(true);}catch(
 renderDca(); renderHodl(); runDueDca(false);
 
 setType('limit'); setSide('buy');
-(function(){try{const pair=new URLSearchParams(location.search).get('pair');if(pair&&ALLOWED_AU.includes(pair))selectedId=pair;}catch(e){}})();
+(function(){try{const pair=new URLSearchParams(location.search).get('pair');if(pair&&ALLOWED_AU.includes(pair)){selectedId=pair;localStorage.setItem('garland_pair',pair);}else{const saved=localStorage.getItem('garland_pair');if(saved&&ALLOWED_AU.includes(saved))selectedId=saved;}}catch(e){}})();
 load();
 setInterval(load,45000);
 setInterval(tickLive,1000);

@@ -102,6 +102,16 @@ td{font-size:14px !important}
   .stat b{font-size:22px !important}
   h1{font-size:28px !important}
 }
+
+/* ---- fix 10 Dec 2026: narrow-screen nav + tables (try-it bug) ---- */
+@media(max-width:900px){
+  .nav-in{flex-wrap:wrap;height:auto;min-height:56px;padding:8px 12px;gap:10px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap}
+  .nav-right{margin-left:0}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  thead,tbody,tr{display:table;width:100%}
+}
 </style>
 </head>
 <body>
@@ -179,6 +189,45 @@ function flashCls(c){return c.current_price>(prevP[c.id]||c.current_price)?'flas
 function arrowFor(c){return c.current_price>(prevP[c.id]||c.current_price)?'▲ ':c.current_price<(prevP[c.id]||c.current_price)?'▼ ':'';}
 
 let acct=loadAcct();
+/* ---- fix 10 Dec 2026 (try-it bug a): holdings are reconciled against the
+   trade history, which Tax & Reports already proved correct. A stored
+   positions entry that disagrees with BUY-SELL-WITHDRAW history (e.g. a
+   BTC buy counted as USDT) is corrected, minus any coins currently staked. ---- */
+function reconcilePositions(){
+  if(!Array.isArray(acct.history)||!acct.history.length)return;
+  const qtyById={}, costById={};
+  acct.history.forEach(h=>{
+    if(!h||!h.id)return;
+    if(h.side==='BUY'){qtyById[h.id]=(qtyById[h.id]||0)+h.qty;costById[h.id]=(costById[h.id]||0)+h.total;}
+    else if(h.side==='SELL'){qtyById[h.id]=(qtyById[h.id]||0)-h.qty;costById[h.id]=(costById[h.id]||0)-h.qty*(h.price||0);}
+    else if(h.side==='WITHDRAW'&&h.id!=='AUD'){qtyById[h.id]=(qtyById[h.id]||0)-h.qty;}
+  });
+  let stakes=[]; try{stakes=JSON.parse(localStorage.getItem('garland_earn_v1'))||[];}catch(e){}
+  stakes.forEach(s=>{if(s&&s.coin)qtyById[s.coin]=(qtyById[s.coin]||0)-s.qty;});
+  let changed=false;
+  Object.keys(qtyById).forEach(id=>{
+    const q=qtyById[id], stored=acct.positions[id];
+    if(q>1e-9){
+      if(!stored||Math.abs(stored.qty-q)>Math.max(1e-6,Math.abs(q)*0.001)){
+        acct.positions[id]={qty:q,avg:stored?stored.avg:0}; changed=true;
+      }
+    } else if(stored){ delete acct.positions[id]; changed=true; }
+  });
+  if(changed)saveAcct();
+}
+reconcilePositions();
+/* ---- fix 10 Dec 2026 (try-it bug b): P/L must not count withdrawals as
+   losses, nor demo deposits as gains. Adjusted start = A$10,000 + net
+   demo deposits - completed withdrawals (from history). ---- */
+function adjustedStart(){
+  let net=0;
+  (acct.history||[]).forEach(h=>{
+    if(!h)return;
+    if(h.kind==='DEMO-DEPOSIT')net+=h.total||0;
+    else if(h.kind==='DEMO-WITHDRAW'||h.kind==='WITHDRAWAL')net-=h.total||0;
+  });
+  return START+net;
+}
 function loadAcct(){try{const a=JSON.parse(localStorage.getItem(KEY));if(a&&typeof a.cash==='number'&&a.positions&&Array.isArray(a.history)&&Array.isArray(a.orders))return a;}catch(e){}return {cash:START,positions:{},history:[],orders:[]};}
 function saveAcct(){localStorage.setItem(KEY,JSON.stringify(acct));}
 function demoCoins(){return DEMO.map(d=>({id:d[0],name:d[1],symbol:d[2],current_price:d[3],price_change_percentage_24h:d[4]}));}
@@ -210,8 +259,8 @@ function render(){
   let rows=walletRows().filter(r=>(r.name+' '+r.symbol).toLowerCase().includes(q));
   if(onlyBal)rows=rows.filter(r=>r.qty>0);
   let total=0;walletRows().forEach(r=>total+=r.qty*r.price);
-  const pnl=total-START;
-  $('summary').innerHTML='<div class="stat"><span>Total balance</span><b>'+money(total)+'</b></div><div class="stat"><span>Cash (AUD)</span><b>'+money(acct.cash)+'</b></div><div class="stat"><span>Holdings value</span><b>'+money(total-acct.cash)+'</b></div><div class="stat"><span>P/L vs A$10,000 start</span><b class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+money(pnl)+'</b></div>';
+  const pnl=total-adjustedStart();
+  $('summary').innerHTML='<div class="stat"><span>Total balance</span><b>'+money(total)+'</b></div><div class="stat"><span>Cash (AUD)</span><b>'+money(acct.cash)+'</b></div><div class="stat"><span>Holdings value</span><b>'+money(total-acct.cash)+'</b></div><div class="stat"><span>P/L (withdrawals &amp; demo deposits excluded)</span><b class="'+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+money(pnl)+'</b></div>';
   $('tbody').innerHTML=rows.map(r=>'<tr class="row" onclick="location.href=\'wallet.html?coin='+r.id+'\'">'
     +'<td><div class="coin"><span class="ic">'+esc(r.symbol.slice(0,1).toUpperCase())+'</span><div><div>'+esc(r.name)+'</div><div class="sym">'+esc(r.symbol)+'/AUD</div></div></div></td>'
     +'<td class="num">'+(r.id==='AUD'?money(r.qty):qtyFmt(r.qty)+' '+esc(r.symbol.toUpperCase()))+'</td>'
@@ -254,15 +303,17 @@ function demoMove(dir){
   if(!(amt>0)){showD('Enter an amount greater than zero first.',true);return;}
   if(c.id==='AUD'){
     if(dir<0&&amt>acct.cash){showD('Not enough virtual AUD — you have '+money(acct.cash)+'.',true);return;}
-    acct.cash+=dir*amt;saveAcct();showD(dir>0?'Demo deposit: '+money(amt)+' virtual AUD added.':'Demo withdrawal: '+money(amt)+' virtual AUD removed.');render();return;
+    acct.cash+=dir*amt;acct.history.unshift({t:Date.now(),side:dir>0?'DEPOSIT':'WITHDRAW',id:'AUD',name:'Australian Dollar',sym:'AUD',qty:amt,price:1,total:amt,kind:dir>0?'DEMO-DEPOSIT':'DEMO-WITHDRAW'});saveAcct();showD(dir>0?'Demo deposit: '+money(amt)+' virtual AUD added.':'Demo withdrawal: '+money(amt)+' virtual AUD removed.');render();return;
   }
   const qty=amt/c.current_price;const pos=acct.positions[c.id]||{qty:0,avg:0};
   if(dir<0){
     if(qty>pos.qty+1e-12){showD('You only hold '+qtyFmt(pos.qty)+' '+c.symbol.toUpperCase()+' — reduce the amount.',true);return;}
     const left=pos.qty-qty;if(left<1e-9)delete acct.positions[c.id];else acct.positions[c.id]={qty:left,avg:pos.avg};
+    acct.history.unshift({t:Date.now(),side:'WITHDRAW',id:c.id,name:c.name,sym:c.symbol,qty:qty,price:c.current_price,total:amt,kind:'DEMO-WITHDRAW'});
     saveAcct();showD('Demo withdrawal: '+qtyFmt(qty)+' '+c.symbol.toUpperCase()+' ('+money(amt)+') removed.');render();return;
   }
   const nq=pos.qty+qty;acct.positions[c.id]={qty:nq,avg:nq?((pos.avg*pos.qty)+(c.current_price*qty))/nq:0};
+  acct.history.unshift({t:Date.now(),side:'BUY',id:c.id,name:c.name,sym:c.symbol,qty:qty,price:c.current_price,total:amt,kind:'DEMO-DEPOSIT'});
   saveAcct();showD('Demo deposit: '+qtyFmt(qty)+' '+c.symbol.toUpperCase()+' ('+money(amt)+') added.');render();
 }
 function showD(t,err){const m=$('dMsg');if(!m)return;m.textContent=t;m.className='msg'+(err?' err':'');m.style.display='block';}
@@ -278,7 +329,7 @@ function renderWds(){
   const au=$('wdAudUsed'); if(au)au.textContent=money(wdUsedToday('AUD'));
   const av=$('wdAudAvail'); if(av)av.textContent='Available: '+money(acct.cash)+' AUD';
   const sel=$('wdCoin');
-  if(sel){const held=coins.filter(c=>{const p=acct.positions[c.id];return p&&p.qty>0;});sel.innerHTML=held.length?held.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' ('+esc(c.symbol.toUpperCase())+') — '+qtyFmt(acct.positions[c.id].qty)+'</option>').join(''):'<option value="">No coins held yet — buy one in Trade first</option>';updateWdCryptoFee();}
+  if(sel){if(!coins.length){sel.innerHTML='<option value="" disabled>Loading your holdings…</option>';}else{const held=coins.filter(c=>{const p=acct.positions[c.id];return p&&p.qty>0;});sel.innerHTML=held.length?held.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' ('+esc(c.symbol.toUpperCase())+') — '+qtyFmt(acct.positions[c.id].qty)+'</option>').join(''):'<option value="">No coins held yet — buy one in Trade first</option>';}updateWdCryptoFee();}
   if(!wds.length){el.innerHTML='<p class="note">No withdrawals yet in this demo.</p>';return;}
   el.innerHTML=wds.slice(0,20).map(w=>'<div class="wd-row"><span><b>'+(w.kind==='AUD'?'AUD → bank':' '+esc(w.sym||'')+' → address')+'</b> — '+(w.kind==='AUD'?money(w.aud):qtyFmt(w.qty)+' '+esc(w.sym||''))+' <span class="note">via '+esc(w.method||'')+' · '+new Date(w.t).toLocaleString('en-AU')+'</span><br><span class="note">Fee '+money(w.feeAud||0)+' · '+(w.kind==='AUD'?esc(w.dest||''):esc(w.dest||''))+'</span></span><span><span class="wd-status '+w.status+'">'+w.status.toUpperCase()+'</span>'+(w.status==='pending'?' <button class="ghost" onclick="cancelWd('+w.id+')">Cancel</button>':'')+'</span></div>').join('');
 }
@@ -293,6 +344,10 @@ function showWd(t,err){const m=$('wdMsg');if(!m)return;m.textContent=t;m.classNa
 function completeWd(id){
   const w=wds.find(x=>x.id===id); if(!w||w.status!=='pending')return;
   w.status='completed'; saveWds(); renderWds();
+  /* fix 10 Dec 2026: the "Withdrawal pending" banner used to stay up after
+     completion — replace it with a completed message, then clear it. */
+  showWd('Withdrawal completed: '+(w.kind==='AUD'?money(w.aud)+' AUD':qtyFmt(w.qty)+' '+(w.sym||''))+' (demo — no real money moved).');
+  setTimeout(()=>{const m=$('wdMsg');if(m)m.style.display='none';},8000);
   acct.history.unshift({t:Date.now(),side:'WITHDRAW',id:w.coin||'AUD',name:w.kind==='AUD'?'Australian Dollar':(w.name||''),sym:w.kind==='AUD'?'AUD':(w.sym||''),qty:w.kind==='AUD'?w.aud:w.qty,price:w.kind==='AUD'?1:(w.price||0),total:w.aud,kind:'WITHDRAWAL'});
   saveAcct();
 }
