@@ -1,1 +1,31 @@
-{"background_color":"#0b0e11","description":"Garland Exchange demo app. Simulated AUD spot trading with A$10,000 virtual funds only. No real money, no real trading, no KYC or custody.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/icon-512-maskable.png","type":"image/png"}],"name":"Garland Exchange — Demo App","orientation":"portrait","scope":"./","short_name":"Garland","start_url":"index.html","theme_color":"#0b0e11"}
+{
+  "background_color": "#0b0e11",
+  "description": "Xgo Exchange demo app. Simulated AUD spot trading with A$10,000 virtual funds only. No real money, no real trading, no KYC or custody.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-512-maskable.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Xgo Exchange \u2014 Demo App",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Xgo",
+  "start_url": "index.html",
+  "theme_color": "#0b0e11"
+}

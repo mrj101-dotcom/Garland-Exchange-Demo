@@ -7,12 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Garland">
+<meta name="apple-mobile-web-app-title" content="Xgo">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icons/icon-192.png">
-<title>Garland Exchange — Demo App</title>
-<meta name="description" content="Garland Exchange demo app. Simulated AUD spot trading with A$10,000 virtual funds only. No real money, no real trading.">
+<title>Xgo Exchange — Demo App</title>
+<meta name="description" content="Xgo Exchange demo app. Simulated AUD spot trading with A$10,000 virtual funds only. No real money, no real trading.">
 <style>
 :root{--bg:#0b0e11;--panel:#1e2329;--panel2:#181a20;--line:#2b3139;--text:#eaecef;--muted:#9aa5b1;--green:#0ecb81;--red:#f6465d;--yellow:#f0b90b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -101,13 +101,37 @@ nav button.on{color:var(--yellow)}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
 .stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:17px;margin-top:3px}
+/* ---- Xgo 3D futuristic background logo (CSS only, no libs/images) ---- */
+.xgo-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.xgo-bg .xgo-grid{position:absolute;inset:-20%;background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:56px 56px;transform:rotateX(62deg) scale(1.4);transform-origin:center bottom;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 55%,#000 0%,transparent 68%);mask-image:radial-gradient(circle at 50% 55%,#000 0%,transparent 68%)}
+.xgo-bg .xgo-particles{position:absolute;inset:0;background-image:radial-gradient(rgba(240,185,11,.5) 1px,transparent 1.5px),radial-gradient(rgba(56,189,248,.45) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:120px 120px,180px 180px,90px 90px;background-position:0 0,40px 70px,80px 20px;opacity:.28;animation:xgoDrift 36s linear infinite;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 0%,transparent 70%)}
+.xgo-spin{transform-style:preserve-3d;animation:xgoSpin 30s linear infinite}
+.xgo-drift{position:relative;animation:xgoScreensaver 72s ease-in-out infinite alternate;will-change:transform}
+.xgo-bolt{position:absolute;inset:-32%;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.38) 0%,rgba(0,229,255,.34) 24%,rgba(0,153,255,.18) 48%,transparent 68%);filter:blur(16px);opacity:.16;animation:xgoLightning 7s ease-in-out infinite}
+.xgo-tilt{position:relative;transform-style:preserve-3d;animation:xgoFloat 9s ease-in-out infinite}
+.xgo-x{font-size:clamp(260px,72vw,430px);line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(240,185,11,.55);text-shadow:0 0 16px rgba(240,185,11,.55),0 0 55px rgba(240,185,11,.30),0 0 130px rgba(56,189,248,.28);opacity:.11;transform:translateZ(46px);background:linear-gradient(135deg,rgba(240,185,11,.22),rgba(56,189,248,.10) 55%,rgba(240,185,11,.05));-webkit-background-clip:text;background-clip:text;animation:xgoGlowPulse 7s ease-in-out infinite}
+.xgo-x-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(260px,72vw,430px);line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(56,189,248,.35);opacity:.06;transform:translateZ(-52px) scale(1.04)}
+@keyframes xgoSpin{from{transform:rotateY(-32deg)}50%{transform:rotateY(32deg)}to{transform:rotateY(-32deg)}}
+@keyframes xgoScreensaver{0%{transform:translate(-14vw,-9vh) scale(.96)}25%{transform:translate(10vw,-12vh) scale(1.02)}50%{transform:translate(14vw,8vh) scale(.98)}75%{transform:translate(-10vw,10vh) scale(1.03)}100%{transform:translate(-14vw,-9vh) scale(.96)}}
+@keyframes xgoFloat{0%,100%{transform:rotateX(8deg) translateY(-14px)}50%{transform:rotateX(-10deg) translateY(14px)}}
+@keyframes xgoDrift{from{background-position:0 0,40px 70px,80px 20px}to{background-position:120px 120px,220px 250px,170px 110px}}
+@keyframes xgoLightning{0%,86%,100%{opacity:.14}88%{opacity:.30}89.5%{opacity:.08}91%{opacity:.34}93%{opacity:.15}94.5%{opacity:.26}}
+@keyframes xgoGlowPulse{0%,100%{text-shadow:0 0 16px rgba(0,229,255,.45),0 0 55px rgba(0,153,255,.28),0 0 130px rgba(0,229,255,.22)}50%{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 70px rgba(0,229,255,.42),0 0 150px rgba(0,153,255,.30)}}
+header,main,nav,footer{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.xgo-spin,.xgo-tilt,.xgo-particles,.xgo-drift,.xgo-bolt,.xgo-x{animation:none}}
 </style>
 </head>
 <body class="ui-simple">
+<!-- 3D futuristic transparent Xgo logo background — CSS only, decorative, never blocks taps -->
+<div class="xgo-bg" aria-hidden="true">
+  <div class="xgo-grid"></div>
+  <div class="xgo-particles"></div>
+  <div class="xgo-drift"><div class="xgo-bolt"></div><div class="xgo-spin"><div class="xgo-tilt"><div class="xgo-x">✕</div><div class="xgo-x-ghost">✕</div></div></div></div>
+</div>
 <header>
   <div class="hrow">
-    <div class="logo">◈ GARLAND<span> EXCHANGE</span></div>
-    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v1.6</span>
+    <div class="logo">✕ XGO<span> EXCHANGE</span></div>
+    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v1.7</span>
     <button id="installBtn">＋ Install app</button>
     <div class="bal"><span>Demo balance</span><b id="headBal">A$10,000.00</b></div>
   </div>
@@ -184,7 +208,7 @@ nav button.on{color:var(--yellow)}
   <div class="card expert-only" id="holdingsList"><p class="note">No demo holdings yet — make your first buy above.</p></div>
   <h2 class="expert-only">Recent demo trades</h2>
   <div class="card expert-only" id="recentTrades"><p class="note">No demo trades yet.</p></div>
-  <h2>Garland Trail <span class="note">only on Garland · demo</span></h2>
+  <h2>Xgo Trail <span class="note">only on Xgo · demo</span></h2>
   <div class="card" id="trailList"><p class="note">No trail yet — your demo trades will leave numbered dots on the chart, joined in order, so you can follow your trading journey.</p></div>
   <h2>Up / Down positions <span class="note">demo</span></h2>
   <div class="card" id="dirList"><p class="note">No Up / Down positions yet.</p></div>
@@ -293,7 +317,7 @@ nav button.on{color:var(--yellow)}
   <button data-tab="pool" aria-label="Liquidity pools tab" onclick="showTab('pool')"><span class="ic" aria-hidden="true">🏊</span>Pool</button>
   <button data-tab="ai" aria-label="AI trading page" onclick="showTab('ai')"><span class="ic" aria-hidden="true">🤖</span>AI</button>
 </nav>
-<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Garland Exchange Demo App — v1.6 · Simple/Expert · Up/Down · Garland Trail · AI · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
+<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Xgo Exchange Demo App — v1.7 · Simple/Expert · Up/Down · Xgo Trail · AI · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -394,9 +418,9 @@ function cancelLimit(i){limitOrders.splice(i,1);saveLimits();renderLimitOrders()
 function checkLimitOrders(){let changed=false;limitOrders.slice().forEach(o=>{const c=coinById(o.id);if(!c)return;const hit=(o.side==='buy'&&c.current_price<=o.limit)||(o.side==='sell'&&c.current_price>=o.limit);if(!hit)return;limitOrders.splice(limitOrders.indexOf(o),1);changed=true;const fee=o.amt*0.003, qty=(o.amt-fee)/c.current_price;if(o.side==='buy'){if(o.amt<=acct.cash){acct.cash-=o.amt;const pos=position(o.id);const nq=pos.qty+qty;acct.positions[o.id]={qty:nq,avg:pos.qty?((pos.avg*pos.qty+c.current_price*qty)/nq):c.current_price};ensureLots().push({id:o.id,sym:o.sym,name:o.name,horizon:tradeMode,qty:qty,avg:c.current_price,t:Date.now()});acct.history.unshift({t:Date.now(),side:'BUY',sym:o.sym,name:o.name+' (Limit)',qty:qty,price:c.current_price,total:o.amt,fee:fee,horizon:tradeMode});}}else{const pos=position(o.id);if(qty<=pos.qty){acct.positions[o.id]={qty:pos.qty-qty,avg:pos.avg};if(acct.positions[o.id].qty<1e-9)delete acct.positions[o.id];acct.cash+=o.amt-fee;acct.history.unshift({t:Date.now(),side:'SELL',sym:o.sym,name:o.name+' (Limit)',qty:qty,price:c.current_price,total:o.amt-fee,fee:fee,horizon:tradeMode});}}});if(changed){saveAcct();saveLimits();renderLimitOrders();renderHoldings();updateTradeUI();}}
 // ---- Order book demo depth (Expert, pro layout) ----
 function renderDepth(){const el=$('depthList');if(!el)return;const x=coinById(selectedId);if(!x){el.innerHTML='<p class="note">Pick a coin first.</p>';return;}const p=x.current_price;let asks='',bids='';for(let k=5;k>=1;k--){const pr=p*(1+0.0008*k),q=(0.5+((k*37)%10)/10).toFixed(2);asks+='<div class="row" style="padding:4px 0"><span class="down">'+priceFmt(pr)+'</span><span>'+q+' '+x.symbol.toUpperCase()+'</span><span class="note">'+money(pr*parseFloat(q))+'</span></div>';}for(let k=1;k<=5;k++){const pr=p*(1-0.0008*k),q=(0.5+((k*53)%10)/10).toFixed(2);bids+='<div class="row" style="padding:4px 0"><span class="up">'+priceFmt(pr)+'</span><span>'+q+' '+x.symbol.toUpperCase()+'</span><span class="note">'+money(pr*parseFloat(q))+'</span></div>';}el.innerHTML='<div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between"><span>Price (AUD)</span><span>Amount</span><span>Total</span></div>'+asks+'<div style="text-align:center;font-weight:900;padding:6px 0">'+priceFmt(p)+'</div>'+bids+'<p class="note" style="margin:6px 0 0">Demo depth only — simulated orders, not a real order book.</p>';}
-// ---- Garland Trail: numbered trade dots joined in order (original to Garland) ----
+// ---- Xgo Trail: numbered trade dots joined in order (original to Xgo) ----
 function trailFor(x){const sym=(x.symbol||'').toLowerCase();const win=chartRange==='15m'?900000:chartRange==='1h'?3600000:chartRange==='24h'?86400000:chartRange==='30d'?2592000000:604800000;const start=Date.now()-win;return acct.history.filter(h=>(h.sym||'').toLowerCase()===sym&&h.t>=start).slice().reverse();}
-function renderTrail(){const el=$('trailList');if(!el)return;const x=coinById(selectedId);if(!x)return;const trail=trailFor(x);if(!trail.length){el.innerHTML='<p class="note">No trail yet — your demo trades will leave numbered dots on the chart, joined in order, so you can follow your trading journey.</p>';return;}el.innerHTML=trail.map((h,i)=>{const pl=(x.current_price-h.price)*(h.side==='SELL'||h.side==='DOWN'?-1:1)*h.qty;return '<div class="row"><div><b style="color:var(--yellow)">'+(i+1)+'.</b> <span class="pill '+h.side.toLowerCase()+'">'+h.side+'</span> <b>'+esc(h.sym.toUpperCase())+'</b> @ '+priceFmt(h.price)+'<br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><span class="'+(pl>=0?'up':'down')+'"><b>'+(pl>=0?'+':'')+money(pl)+'</b></span><br><span class="note">'+(pl>=0?'up':'down')+' now</span></div></div>';}).join('')+'<p class="note" style="margin:6px 0 0">Garland Trail — only on Garland. Your trades, in order, on the chart and here.</p>';}
+function renderTrail(){const el=$('trailList');if(!el)return;const x=coinById(selectedId);if(!x)return;const trail=trailFor(x);if(!trail.length){el.innerHTML='<p class="note">No trail yet — your demo trades will leave numbered dots on the chart, joined in order, so you can follow your trading journey.</p>';return;}el.innerHTML=trail.map((h,i)=>{const pl=(x.current_price-h.price)*(h.side==='SELL'||h.side==='DOWN'?-1:1)*h.qty;return '<div class="row"><div><b style="color:var(--yellow)">'+(i+1)+'.</b> <span class="pill '+h.side.toLowerCase()+'">'+h.side+'</span> <b>'+esc(h.sym.toUpperCase())+'</b> @ '+priceFmt(h.price)+'<br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><span class="'+(pl>=0?'up':'down')+'"><b>'+(pl>=0?'+':'')+money(pl)+'</b></span><br><span class="note">'+(pl>=0?'up':'down')+' now</span></div></div>';}).join('')+'<p class="note" style="margin:6px 0 0">Xgo Trail — only on Xgo. Your trades, in order, on the chart and here.</p>';}
 function drawTrailOnChart(x,data,min,rg,cv,ctx){const trail=trailFor(x);if(trail.length<1)return;window._trail=trail.map((h,i)=>({n:i+1,side:h.side,price:h.price,t:h.t}));const win=chartRange==='15m'?900000:chartRange==='1h'?3600000:chartRange==='24h'?86400000:chartRange==='30d'?2592000000:604800000;const start=Date.now()-win;const pts=trail.map((h,i)=>{const frac=Math.min(0.96,Math.max(0.04,(h.t-start)/win));return{px:Math.min(cv.width-18,Math.max(18,frac*cv.width)),py:Math.min(cv.height-34,Math.max(34,cv.height-8-((h.price-min)/rg)*(cv.height-16))),n:i+1,h:h};});ctx.beginPath();pts.forEach((p,i)=>{i?ctx.lineTo(p.px,p.py):ctx.moveTo(p.px,p.py);});ctx.strokeStyle='rgba(240,185,11,.65)';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);pts.forEach(p=>{ctx.beginPath();ctx.arc(p.px,p.py,8,0,Math.PI*2);ctx.fillStyle='#f0b90b';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#0b0e11';ctx.stroke();ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillStyle='#111';ctx.fillText(String(p.n),p.px,p.py+3.5);});}
 // ---- AI Trade (demo signal only — simulation, not real AI, not financial advice) ----
 let aiOn=false, aiSignalCache=null;
@@ -466,17 +490,17 @@ function renderHoldings(){const el=$('holdingsList');const lots=ensureLots();
   if(!lots.length){el.innerHTML='<p class="note">No demo holdings yet — make your first buy above. Choose Short-term for quick trades or Long-term to buy and hold.</p>';}
   else{el.innerHTML=section('short','⚡ Short-term positions','No short-term positions — switch to Short-term and buy to day-trade (demo).')+section('long','🌱 Long-term positions','No long-term positions — switch to Long-term and buy to hold (demo).');}
   const rt=$('recentTrades');rt.innerHTML=acct.history.length?acct.history.slice(0,5).map(h=>'<div class="row"><div><span class="pill '+h.side.toLowerCase()+'">'+h.side+'</span> '+(h.horizon?'<span class="pill '+(h.horizon==='short'?'st':'lt')+'">'+(h.horizon==='short'?'SHORT':'LONG')+'</span> ':'')+'<b>'+esc(h.sym.toUpperCase())+'/AUD</b><br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><b>'+money(h.total)+'</b><br><span class="note">'+qtyFmt(h.qty)+' @ '+priceFmt(h.price)+'</span></div></div>').join(''):'<p class="note">No demo trades yet.</p>';}
-// ---- Demo NFTs (original Garland art only — no real artists, collections or copied images) ----
+// ---- Demo NFTs (original Xgo art only — no real artists, collections or copied images) ----
 const NFTS=[
- {id:'garland-g',name:'Garland Gold G',art:'◈',color:'#f0b90b',price:250,desc:'Original Garland gold G emblem.'},
+ {id:'xgo-x',name:'Xgo Gold X',art:'✕',color:'#f0b90b',price:250,desc:'Original Xgo gold X emblem.'},
  {id:'outback-sun',name:'Outback Sun',art:'☀',color:'#ff7a1a',price:120,desc:'Original outback sunset, simple shapes.'},
- {id:'iron-helmet',name:'Iron Helmet',art:'⛑',color:'#9aa5b1',price:300,desc:'Original iron-helmet design, Garland style.'},
+ {id:'iron-helmet',name:'Iron Helmet',art:'⛑',color:'#9aa5b1',price:300,desc:'Original iron-helmet design, Xgo style.'},
  {id:'desert-bloom',name:'Desert Bloom',art:'✿',color:'#f472b6',price:90,desc:'Original desert flower.'},
  {id:'wave-rider',name:'Wave Rider',art:'🌊',color:'#38bdf8',price:180,desc:'Original wave, Gold Coast style.'},
  {id:'starlight-roo',name:'Starlight Roo',art:'🦘',color:'#a78bfa',price:220,desc:'Original starlight kangaroo.'}
 ];
 function ensureNfts(){if(!Array.isArray(acct.nfts))acct.nfts=[];return acct.nfts;}
-function renderNfts(){const el=$('nftList');if(!el)return;const owned=ensureNfts();el.innerHTML='<h2 style="margin:4px 0">NFTs — demo gallery</h2><p class="note">Original demo NFTs only — no real NFTs, no real blockchain, no real money. Buy / Sell with virtual funds (demo).</p>'+NFTS.map((n,i)=>{const isOwned=owned.some(o=>o.id===n.id);return '<div class="row"><div><span style="font-size:28px;color:'+n.color+'">'+n.art+'</span> <b>'+esc(n.name)+'</b><br><span class="note">'+esc(n.desc)+' · Owner: '+(isOwned?'You (demo)':'Garland Demo Gallery')+'</span></div><div style="text-align:right"><b>'+money(n.price)+'</b><br>'+(isOwned?'<button style="margin-top:6px" onclick="sellNft('+i+')">Sell (demo)</button>':'<button style="margin-top:6px" onclick="buyNft('+i+')">Buy (demo)</button>')+'</div></div>';}).join('');}
+function renderNfts(){const el=$('nftList');if(!el)return;const owned=ensureNfts();el.innerHTML='<h2 style="margin:4px 0">NFTs — demo gallery</h2><p class="note">Original demo NFTs only — no real NFTs, no real blockchain, no real money. Buy / Sell with virtual funds (demo).</p>'+NFTS.map((n,i)=>{const isOwned=owned.some(o=>o.id===n.id);return '<div class="row"><div><span style="font-size:28px;color:'+n.color+'">'+n.art+'</span> <b>'+esc(n.name)+'</b><br><span class="note">'+esc(n.desc)+' · Owner: '+(isOwned?'You (demo)':'Xgo Demo Gallery')+'</span></div><div style="text-align:right"><b>'+money(n.price)+'</b><br>'+(isOwned?'<button style="margin-top:6px" onclick="sellNft('+i+')">Sell (demo)</button>':'<button style="margin-top:6px" onclick="buyNft('+i+')">Buy (demo)</button>')+'</div></div>';}).join('');}
 function buyNft(i){const n=NFTS[i];if(!n)return;const owned=ensureNfts();if(owned.some(o=>o.id===n.id))return showMsg('nftMsg','You already own “'+n.name+'” (demo).',true);const fee=n.price*0.003,total=n.price+fee;if(total>acct.cash)return showMsg('nftMsg','Not enough virtual AUD — “'+n.name+'” costs '+money(total)+' with fee. You have '+money(acct.cash)+'.',true);acct.cash-=total;owned.push({id:n.id,name:n.name,price:n.price,t:Date.now()});acct.history.unshift({t:Date.now(),side:'BUY',sym:'NFT',name:n.name+' (NFT, demo)',qty:1,price:n.price,total:total,fee:fee,horizon:tradeMode,kind:'nft'});saveAcct();renderNfts();renderHoldings();updateTradeUI();showMsg('nftMsg','Demo NFT bought: “'+n.name+'” for '+money(total)+' (fee '+money(fee)+'). Virtual funds only — no real NFT, no blockchain.');}
 function sellNft(i){const n=NFTS[i];if(!n)return;const owned=ensureNfts();const idx=owned.findIndex(o=>o.id===n.id);if(idx<0)return showMsg('nftMsg','You do not own “'+n.name+'” yet (demo).',true);const fee=n.price*0.003,net=n.price-fee;acct.cash+=net;owned.splice(idx,1);acct.history.unshift({t:Date.now(),side:'SELL',sym:'NFT',name:n.name+' (NFT, demo)',qty:1,price:n.price,total:net,fee:fee,horizon:tradeMode,kind:'nft'});saveAcct();renderNfts();renderHoldings();updateTradeUI();showMsg('nftMsg','Demo NFT sold: “'+n.name+'” for '+money(net)+' (fee '+money(fee)+'). Virtual funds only.');}
 function renderMarkets(){const q=($('mktSearch').value||'').toLowerCase();const list=coins.filter(c=>!q||c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));
@@ -499,7 +523,7 @@ function renderReports(){const buys=acct.history.filter(h=>h.side==='BUY').reduc
   const stB=acct.history.filter(h=>h.side==='BUY'&&h.horizon==='short').reduce((s,h)=>s+h.total,0),ltB=acct.history.filter(h=>h.side==='BUY'&&h.horizon==='long').reduce((s,h)=>s+h.total,0),stS=acct.history.filter(h=>h.side==='SELL'&&h.horizon==='short').reduce((s,h)=>s+h.total,0),ltS=acct.history.filter(h=>h.side==='SELL'&&h.horizon==='long').reduce((s,h)=>s+h.total,0);
   const rh=$('reportHistory');const totals='<div class="card" style="margin:0 0 10px"><b>Totals by horizon (demo)</b><br><span class="note">⚡ Short-term — buys '+money(stB)+' · sells '+money(stS)+'<br>🌱 Long-term — buys '+money(ltB)+' · sells '+money(ltS)+'</span></div>';
   rh.innerHTML=acct.history.length?totals+acct.history.map(h=>'<div class="row"><div><span class="pill '+h.side.toLowerCase()+'">'+h.side+'</span> '+(h.horizon?'<span class="pill '+(h.horizon==='short'?'st':'lt')+'">'+(h.horizon==='short'?'SHORT':'LONG')+'</span> ':'')+'<b>'+esc(h.sym.toUpperCase())+'/AUD</b><br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><b>'+money(h.total)+'</b><br><span class="note">'+qtyFmt(h.qty)+' @ '+priceFmt(h.price)+'</span></div></div>').join(''):'<p class="note">No demo trades yet.</p>';}
-function downloadCSV(kind){let csv='';if(kind==='trades'){csv='date,side,horizon,pair,qty,price_aud,total_aud,fee_aud\n'+acct.history.map(h=>new Date(h.t).toISOString()+','+h.side+','+(h.horizon||'')+','+h.sym.toUpperCase()+'/AUD,'+h.qty+','+h.price+','+h.total+','+(h.fee||0)).join('\n');}else{csv='date,label,amount_aud,status\n'+wds.map(w=>new Date(w.t).toISOString()+','+w.label.replace(/,/g,';')+','+w.amt+','+w.status).join('\n');}const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='garland-demo-'+kind+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+function downloadCSV(kind){let csv='';if(kind==='trades'){csv='date,side,horizon,pair,qty,price_aud,total_aud,fee_aud\n'+acct.history.map(h=>new Date(h.t).toISOString()+','+h.side+','+(h.horizon||'')+','+h.sym.toUpperCase()+'/AUD,'+h.qty+','+h.price+','+h.total+','+(h.fee||0)).join('\n');}else{csv='date,label,amount_aud,status\n'+wds.map(w=>new Date(w.t).toISOString()+','+w.label.replace(/,/g,';')+','+w.amt+','+w.status).join('\n');}const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xgo-demo-'+kind+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 function chartMarkersFor(x){
   // Buy/Sell markers for the selected coin, positioned by trade time within the current chart window.
   const win=chartRange==='15m'?900000:chartRange==='1h'?3600000:chartRange==='24h'?86400000:chartRange==='30d'?2592000000:604800000;

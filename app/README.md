@@ -1,9 +1,11 @@
-# Garland Exchange — Demo App
+# Xgo Exchange — Demo App
 
-**Version v1.6 — Simple/Expert, Up/Down, Garland Trail, AI page, NFTs (11 Dec 2026).** Simple mode (default): big ▲ Trade Up / ▼ Trade Down, amount, price, P/L, Close. Expert mode: full pro layout — charts 15m/1H/24H/7D/30D + Line/Candles, Buy/Sell markers + High/Low dots, Market/Limit demo orders, order-book depth, Short/Long, Pool, Commodities. Garland Trail (original to Garland): your trades leave numbered dots joined in order on the chart. AI page: demo AI signals (Up/Down/Hold, confidence %) with Follow AI — simulation only, not financial advice, no real AI. NFTs: original demo gallery only (Garland Gold G, Outback Sun, Iron Helmet, Desert Bloom, Wave Rider, Starlight Roo), Buy/Sell with virtual funds, no real NFTs/blockchain. Bottom nav now has 8 icons: ⚡ Short, 🌱 Long, Markets, Wallet, Alerts, Tax & Reports, Pool, 🤖 AI.
+**Version v1.7 — Simple/Expert, Up/Down, Xgo Trail, AI page, NFTs (11 Dec 2026).**
+
+> **Renamed 11 Dec 2026:** formerly **Garland Exchange**, renamed to **Xgo Exchange** at Joel's request. Demo only, not a licensed exchange. Name availability / ASIC / trademark check still needed before any real launch — no real money, no real trading, no KYC or custody. Simple mode (default): big ▲ Trade Up / ▼ Trade Down, amount, price, P/L, Close. Expert mode: full pro layout — charts 15m/1H/24H/7D/30D + Line/Candles, Buy/Sell markers + High/Low dots, Market/Limit demo orders, order-book depth, Short/Long, Pool, Commodities. Xgo Trail (original to Xgo): your trades leave numbered dots joined in order on the chart. AI page: demo AI signals (Up/Down/Hold, confidence %) with Follow AI — simulation only, not financial advice, no real AI. NFTs: original demo gallery only (Xgo Gold X, Outback Sun, Iron Helmet, Desert Bloom, Wave Rider, Starlight Roo), Buy/Sell with virtual funds, no real NFTs/blockchain. Bottom nav now has 8 icons: ⚡ Short, 🌱 Long, Markets, Wallet, Alerts, Tax & Reports, Pool, 🤖 AI.
 
 
-Phone-first Progressive Web App version of the Garland Exchange demo.
+Phone-first Progressive Web App version of the Xgo Exchange demo (formerly Garland Exchange).
 **Demo only. No real money, no real trading, no KYC, no custody.**
 
 - AUD spot only — no futures, no leverage, no tokenised stocks, no privacy coins
@@ -32,15 +34,15 @@ Both modes are demo only, AUD spot only, virtual funds only — no real money, n
 ## Files
 
 - `index.html` — the whole app (single file, no build step)
-- `manifest.json` — PWA manifest (name Garland Exchange, short name Garland)
+- `manifest.json` — PWA manifest (name Xgo Exchange, short name Xgo)
 - `sw.js` — service worker, caches the app shell for offline opening
-- `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-512-maskable.png` — app icons (gold G on dark)
+- `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-512-maskable.png` — app icons (gold X on dark)
 
 ## Install on Joel's Galaxy A17 (Android / Chrome)
 
 1. Open the app URL in Chrome (once it is hosted, e.g. GitHub Pages at `…/Garland-Exchange-Demo/app/` — or serve this folder locally: `python3 -m http.server` in `app/` and open `http://localhost:8000/` on the phone).
 2. Tap **＋ Install app** in the app header if it appears, or Chrome menu (⋮) → **Add to Home screen** / **Install app**.
-3. The Garland icon appears on the home screen and opens full-screen, like a real app. It needs HTTPS (or localhost) to install — a plain `file://` open will not offer install.
+3. The Xgo icon appears on the home screen and opens full-screen, like a real app. It needs HTTPS (or localhost) to install — a plain `file://` open will not offer install.
 
 Note: the app must be served over HTTP(S) for the service worker and install prompt to work. Opening `index.html` directly from a file will still run the trading demo, but without install/offline support.
 
