@@ -54,7 +54,7 @@ button{touch-action:manipulation}
 .updown button.up{background:var(--green)}.updown button.down{background:var(--red)}
 body.ui-simple .expert-only{display:none!important}
 body.ui-simple #bottomNav{grid-template-columns:repeat(3,1fr)}
-body.ui-simple #bottomNav button[data-tab="markets"],body.ui-simple #bottomNav button[data-tab="wallet"],body.ui-simple #bottomNav button[data-tab="alerts"],body.ui-simple #bottomNav button[data-tab="reports"],body.ui-simple #bottomNav button[data-tab="pool"]{display:none}
+body.ui-simple #bottomNav button[data-tab="markets"],body.ui-simple #bottomNav button[data-tab="wallet"],body.ui-simple #bottomNav button[data-tab="alerts"],body.ui-simple #bottomNav button[data-tab="reports"],body.ui-simple #bottomNav button[data-tab="pool"],body.ui-simple #bottomNav button[data-tab="bots"]{display:none}
 body.ui-expert .bigprice{font-size:44px}
 .updown button:active{transform:scale(.97)}
 .cta:active{transform:scale(.98)}
@@ -93,7 +93,7 @@ body.ui-expert h1{font-size:22px}
 .pill.hold{background:rgba(14,203,129,.15);color:var(--green)}
 .hold-note{font-size:13px;color:var(--muted);line-height:1.5}
 .pill.pend{background:rgba(240,185,11,.15);color:var(--yellow)}.pill.done{background:rgba(14,203,129,.15);color:var(--green)}
-nav{flex:none;display:grid;grid-template-columns:repeat(8,1fr);background:var(--panel2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{flex:none;display:grid;grid-template-columns:repeat(9,1fr);background:var(--panel2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{background:none;border:0;color:var(--muted);padding:10px 1px 8px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
 nav button .ic{font-size:20px;line-height:1}
 nav button.on{color:var(--yellow)}
@@ -140,7 +140,7 @@ header,main,nav,footer{position:relative;z-index:1}
 <header>
   <div class="hrow">
     <div class="logo">✕ XGO<span> EXCHANGE</span></div>
-    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v1.8</span>
+    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v1.9</span>
     <button id="installBtn">＋ Install app</button>
     <div class="bal"><span>Demo balance</span><b id="headBal">A$10,000.00</b></div>
   </div>
@@ -248,6 +248,47 @@ header,main,nav,footer{position:relative;z-index:1}
   <h2>AI trade history <span class="note">demo · tagged AI</span></h2>
   <div class="card" id="aiHistoryList"><p class="note">No AI trades yet.</p></div>
 </section>
+<!-- BOTS -->
+<section class="tab" id="tab-bots">
+  <h1>Automated Bots <span class="note">demo</span></h1>
+  <p class="note"><b>Automated Bots and Backtesting — demo only.</b> No real bots, no real money, no guaranteed APR, no real trading. Bots trade with virtual funds only, on demo prices.</p>
+  <h2>Spot Grid bot <span class="note">demo</span></h2>
+  <div class="card">
+    <p class="note">Set a price range and a number of grids. The demo bot buys as the price falls through grid lines and sells as it rises through them — virtual funds only.</p>
+    <div class="field"><label for="gridCoin">Coin</label><select id="gridCoin"></select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field"><label for="gridLower">Lower price (AUD)</label><input id="gridLower" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 70000"></div>
+      <div class="field"><label for="gridUpper">Upper price (AUD)</label><input id="gridUpper" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 80000"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field"><label for="gridGrids">Number of grids</label><input id="gridGrids" type="number" min="2" max="50" step="1" inputmode="numeric" value="10"></div>
+      <div class="field"><label for="gridAmt">Amount (AUD, demo)</label><input id="gridAmt" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000"></div>
+    </div>
+    <div class="msg" id="gridMsg" role="status"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="cta" style="background:var(--green)" onclick="startGridBot()">Start Grid Bot (demo)</button>
+      <button class="cta" style="background:var(--red)" onclick="stopGridBot()">Stop Grid Bot (demo)</button>
+    </div>
+    <div class="note" id="gridStatus" style="margin-top:10px">○ Stopped — no grid bot running.</div>
+  </div>
+  <h2>Grid bot trades <span class="note">demo</span></h2>
+  <div class="card" id="gridBotList"><p class="note">No grid bot trades yet.</p></div>
+  <h2>DCA bot <span class="note">demo</span></h2>
+  <div class="card">
+    <p class="note">The DCA bot is the dollar-cost averaging bot — small regular demo buys, Long-term by default. You have <b id="dcaBotCount">0</b> DCA plan(s) running.</p>
+    <button class="cta" style="background:var(--yellow);color:#111" onclick="showTab('reports')">Open DCA bot (Reports)</button>
+  </div>
+  <h2>Backtesting <span class="note">demo</span></h2>
+  <div class="card">
+    <p class="note">Run a demo backtest on a coin's demo price history (last 7 days). Simulated only — not real returns, not financial advice. Past demo performance does not predict real results.</p>
+    <div class="field"><label for="btCoin">Coin</label><select id="btCoin"></select></div>
+    <div class="field"><label for="btStrategy">Strategy</label><select id="btStrategy"><option value="grid">Spot Grid</option><option value="dca">DCA</option><option value="hold">Buy &amp; Hold</option></select></div>
+    <div class="field"><label for="btAmt">Amount (AUD, demo)</label><input id="btAmt" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
+    <div class="msg" id="btMsg" role="status"></div>
+    <button class="cta" style="background:#2563eb" onclick="runBacktest()">Run backtest (demo)</button>
+    <div class="note" id="btResult" style="display:none;margin-top:10px"></div>
+  </div>
+</section>
 <!-- MARKETS -->
 <section class="tab" id="tab-markets">
   <h1>Markets</h1>
@@ -342,8 +383,9 @@ header,main,nav,footer{position:relative;z-index:1}
   <button data-tab="reports" aria-label="Tax and reports tab" onclick="showTab('reports')"><span class="ic" aria-hidden="true">🧾</span>Reports</button>
   <button data-tab="pool" aria-label="Liquidity pools tab" onclick="showTab('pool')"><span class="ic" aria-hidden="true">🏊</span>Pool</button>
   <button data-tab="ai" aria-label="AI trading page" onclick="showTab('ai')"><span class="ic" aria-hidden="true">🤖</span>AI</button>
+  <button data-tab="bots" aria-label="Automated bots and backtesting" onclick="showTab('bots')"><span class="ic" aria-hidden="true">🦾</span>Bots</button>
 </nav>
-<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Xgo Exchange Demo App — v1.8 · Buy &amp; Sell hero · LIVE/1H/8H/1D/1W/1M chart · Simple/Expert · Up/Down · Xgo Trail · AI · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
+<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Xgo Exchange Demo App — v1.9 · Automated Bots &amp; Backtesting · Buy &amp; Sell hero · LIVE/1H/8H/1D/1W/1M chart · Simple/Expert · Up/Down · Xgo Trail · AI · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -402,7 +444,7 @@ function position(id){return acct.positions[id]||{qty:0,avg:0};}
 function totalValue(){let t=acct.cash;for(const id in acct.positions){const c=coinById(id);if(c)t+=acct.positions[id].qty*c.current_price;}return t;}
 function syncNav(t){document.querySelectorAll('#bottomNav button').forEach(b=>{const isTab=b.dataset.tab===t;const modeOk=!b.dataset.mode||b.dataset.mode===tradeMode;b.classList.toggle('on',isTab&&modeOk);});}
 function showTradeMode(m){setTradeMode(m);showTab('trade');}
-function showTab(t){document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('on'));$('tab-'+t).classList.add('on');syncNav(t);if(t==='markets')renderMarkets();if(t==='wallet')renderWallet();if(t==='alerts')renderAlerts();if(t==='reports'){renderReports();renderDca();}if(t==='pool')renderPools();if(t==='wallet')renderPortfolio();if(t==='ai')renderAiPage();window.scrollTo(0,0);}
+function showTab(t){document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('on'));$('tab-'+t).classList.add('on');syncNav(t);if(t==='markets')renderMarkets();if(t==='wallet')renderWallet();if(t==='alerts')renderAlerts();if(t==='reports'){renderReports();renderDca();}if(t==='pool')renderPools();if(t==='wallet')renderPortfolio();if(t==='ai')renderAiPage();if(t==='bots')renderBots();window.scrollTo(0,0);}
 function setSide(s){side=s;$('buySeg').className=s==='buy'?'buy-on':'';$('sellSeg').className=s==='sell'?'sell-on':'';updateTradeUI();}
 // ---- Simple / Expert UI mode ----
 let uiMode='simple';
@@ -448,6 +490,92 @@ function renderDepth(){const el=$('depthList');if(!el)return;const x=coinById(se
 function trailFor(x){const sym=(x.symbol||'').toLowerCase();const win=chartWinMs();const start=Date.now()-win;return acct.history.filter(h=>(h.sym||'').toLowerCase()===sym&&h.t>=start).slice().reverse();}
 function renderTrail(){const el=$('trailList');if(!el)return;const x=coinById(selectedId);if(!x)return;const trail=trailFor(x);if(!trail.length){el.innerHTML='<p class="note">No trail yet — your demo trades will leave numbered dots on the chart, joined in order, so you can follow your trading journey.</p>';return;}el.innerHTML=trail.map((h,i)=>{const pl=(x.current_price-h.price)*(h.side==='SELL'||h.side==='DOWN'?-1:1)*h.qty;return '<div class="row"><div><b style="color:var(--yellow)">'+(i+1)+'.</b> <span class="pill '+h.side.toLowerCase()+'">'+h.side+'</span> <b>'+esc(h.sym.toUpperCase())+'</b> @ '+priceFmt(h.price)+'<br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><span class="'+(pl>=0?'up':'down')+'"><b>'+(pl>=0?'+':'')+money(pl)+'</b></span><br><span class="note">'+(pl>=0?'up':'down')+' now</span></div></div>';}).join('')+'<p class="note" style="margin:6px 0 0">Xgo Trail — only on Xgo. Your trades, in order, on the chart and here.</p>';}
 function drawTrailOnChart(x,data,min,rg,cv,ctx){const trail=trailFor(x);if(trail.length<1)return;window._trail=trail.map((h,i)=>({n:i+1,side:h.side,price:h.price,t:h.t}));const win=chartWinMs();const start=Date.now()-win;const pts=trail.map((h,i)=>{const frac=Math.min(0.96,Math.max(0.04,(h.t-start)/win));return{px:Math.min(cv.width-58-18,Math.max(18,frac*(cv.width-58))),py:Math.min(cv.height-34,Math.max(34,cv.height-8-((h.price-min)/rg)*(cv.height-16))),n:i+1,h:h};});ctx.beginPath();pts.forEach((p,i)=>{i?ctx.lineTo(p.px,p.py):ctx.moveTo(p.px,p.py);});ctx.strokeStyle='rgba(240,185,11,.65)';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);pts.forEach(p=>{ctx.beginPath();ctx.arc(p.px,p.py,8,0,Math.PI*2);ctx.fillStyle='#f0b90b';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#0b0e11';ctx.stroke();ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillStyle='#111';ctx.fillText(String(p.n),p.px,p.py+3.5);});}
+// ---- Automated Bots & Backtesting (demo only — no real bots, no real money, no guaranteed APR) ----
+const GRID_KEY='garland_grid_v1';
+function loadGridBot(){try{const a=JSON.parse(localStorage.getItem(GRID_KEY));if(a&&typeof a==='object')return a;}catch(e){}return{on:false};}
+let gridBot=loadGridBot();
+function saveGridBot(){try{localStorage.setItem(GRID_KEY,JSON.stringify(gridBot));}catch(e){}}
+function gridLevelIdx(price){const n=gridBot.grids||10;let idx=Math.floor((price-gridBot.lower)/(gridBot.upper-gridBot.lower)*n);if(idx<0)idx=0;if(idx>n)idx=n;return idx;}
+function startGridBot(){
+  const id=$('gridCoin').value; const c=coinById(id);
+  const upper=parseFloat($('gridUpper').value), lower=parseFloat($('gridLower').value);
+  const grids=parseInt($('gridGrids').value,10), amt=parseFloat($('gridAmt').value);
+  if(!c) return showMsg('gridMsg','Pick a coin first.',true);
+  if(!isFinite(upper)||!isFinite(lower)||upper<=lower||lower<=0) return showMsg('gridMsg','Enter a valid range — upper price must be above lower price, both positive (AUD).',true);
+  if(!isFinite(grids)||grids<2||grids>50) return showMsg('gridMsg','Grids must be between 2 and 50.',true);
+  if(!isFinite(amt)||amt<10||amt>100000) return showMsg('gridMsg','Enter a demo amount between A$10 and A$100,000.',true);
+  if(amt>acct.cash) return showMsg('gridMsg','Not enough virtual AUD — you have '+money(acct.cash)+' available.',true);
+  acct.cash-=amt; saveAcct();
+  gridBot={on:true,id:id,upper:upper,lower:lower,grids:grids,amount:amt,capital:amt,qty:0,sliceQty:(amt/grids)/c.current_price,avgBuy:c.current_price,lastIdx:0,trades:0,wins:0,startT:Date.now()};
+  gridBot.lastIdx=gridLevelIdx(c.current_price);
+  saveGridBot(); renderBots(); updateTradeUI();
+  showMsg('gridMsg','Spot Grid bot started (demo): '+esc(c.name)+' '+priceFmt(lower)+' – '+priceFmt(upper)+', '+grids+' grids, '+money(amt)+' virtual. It places demo grid trades as the price moves — no real bot, no real money.');
+}
+function stopGridBot(){
+  if(!gridBot.on) return showMsg('gridMsg','No grid bot is running (demo).',true);
+  const c=coinById(gridBot.id); const val=gridBot.capital+(c?gridBot.qty*c.current_price:0);
+  acct.cash+=val; saveAcct();
+  const pl=val-gridBot.amount;
+  gridBot={on:false}; saveGridBot(); renderBots(); updateTradeUI();
+  showMsg('gridMsg','Spot Grid bot stopped (demo): '+money(val)+' returned to your Wallet (P/L '+(pl>=0?'+':'')+money(pl)+'). Virtual funds only.');
+}
+function runGridBot(){
+  if(!gridBot.on) return;
+  const c=coinById(gridBot.id); if(!c) return;
+  const idx=gridLevelIdx(c.current_price); const diff=idx-gridBot.lastIdx;
+  if(diff===0) return;
+  gridBot.lastIdx=idx;
+  if(diff<0){
+    for(let k=0;k<-diff;k++){ const cost=gridBot.sliceQty*c.current_price; if(gridBot.capital<cost) break; const pq=gridBot.qty; gridBot.capital-=cost; gridBot.qty+=gridBot.sliceQty; gridBot.avgBuy=pq?((gridBot.avgBuy*pq+c.current_price*gridBot.sliceQty)/gridBot.qty):c.current_price; gridBot.trades++; acct.history.unshift({t:Date.now(),side:'BUY',sym:c.symbol,name:c.name+' (Grid Bot)',qty:gridBot.sliceQty,price:c.current_price,total:cost,fee:0,horizon:tradeMode,kind:'grid'}); }
+  } else {
+    for(let k=0;k<diff;k++){ if(gridBot.qty<gridBot.sliceQty) break; const proceeds=gridBot.sliceQty*c.current_price; gridBot.qty-=gridBot.sliceQty; gridBot.capital+=proceeds; gridBot.trades++; if(c.current_price>gridBot.avgBuy) gridBot.wins++; acct.history.unshift({t:Date.now(),side:'SELL',sym:c.symbol,name:c.name+' (Grid Bot)',qty:gridBot.sliceQty,price:c.current_price,total:proceeds,fee:0,horizon:tradeMode,kind:'grid'}); }
+  }
+  saveGridBot(); saveAcct();
+  if($('tab-bots') && $('tab-bots').classList.contains('on')) renderBots();
+}
+function runBacktest(){
+  const id=$('btCoin').value; const c=coinById(id);
+  const strat=$('btStrategy').value; const amt=parseFloat($('btAmt').value)||1000;
+  if(!c) return showMsg('btMsg','Pick a coin first.',true);
+  if(!isFinite(amt)||amt<10||amt>100000) return showMsg('btMsg','Enter a demo amount between A$10 and A$100,000.',true);
+  const prices=((c.sparkline_in_7d&&c.sparkline_in_7d.price)||[]).slice();
+  if(prices.length<10) return showMsg('btMsg','Not enough demo price history for this coin yet (demo).',true);
+  const p0=prices[0], pLast=prices[prices.length-1];
+  let final=amt, trades=0, wins=0;
+  if(strat==='hold'){ const qty=amt/p0; final=qty*pLast; trades=1; wins=final>amt?1:0; }
+  else if(strat==='dca'){ const steps=10, slice=amt/steps; let qty=0, winSlices=0; for(let k=0;k<steps;k++){ const idx=Math.min(prices.length-1,Math.floor(k*prices.length/steps)); const p=prices[idx]; qty+=slice/p; if(pLast>p) winSlices++; } final=qty*pLast; trades=steps; wins=winSlices; }
+  else {
+    const lo=Math.min.apply(null,prices), hi=Math.max.apply(null,prices), grids=10;
+    const sliceQty=(amt/grids)/p0; let capital=amt, qty=0, avgBuy=p0, lastIdx=Math.floor((p0-lo)/((hi-lo)||1)*grids);
+    for(let i=1;i<prices.length;i++){ const p=prices[i]; let idx=Math.floor((p-lo)/((hi-lo)||1)*grids); if(idx<0)idx=0; if(idx>grids)idx=grids; const diff=idx-lastIdx; lastIdx=idx;
+      if(diff<0){ for(let k=0;k<-diff;k++){ const cost=sliceQty*p; if(capital<cost) break; const pq=qty; capital-=cost; qty+=sliceQty; avgBuy=pq?((avgBuy*pq+p*sliceQty)/qty):p; trades++; } }
+      else if(diff>0){ for(let k=0;k<diff;k++){ if(qty<sliceQty) break; capital+=sliceQty*p; qty-=sliceQty; trades++; if(p>avgBuy) wins++; } }
+    }
+    final=capital+qty*pLast;
+  }
+  const ret=(final-amt)/amt; const apr=ret*365/7; const winRate=trades?Math.round(wins/trades*100):0;
+  window._lastBacktest={coin:id,strategy:strat,amount:amt,final:final,ret:ret,apr:apr,trades:trades,wins:wins,winRate:winRate};
+  const el=$('btResult');
+  if(el){ el.style.display='block'; el.innerHTML='<b>Backtest result — '+esc(c.name)+' · '+esc(strat.toUpperCase())+' · demo 7-day price history</b><br>Backtested APR: <b>'+pctFmt(apr*100)+'</b> · Total demo return: <b>'+pctFmt(ret*100)+'</b><br>Start: '+money(amt)+' → End: <b>'+money(final)+'</b> · Trades: <b>'+trades+'</b> · Win rate: <b>'+winRate+'%</b> ('+wins+'/'+trades+')<br><span class="note">Demo backtest — simulated on demo price history only. Not real returns, not financial advice. Past demo performance does not predict real results. No real money was used.</span>'; }
+  showMsg('btMsg','Demo backtest finished for '+esc(c.name)+' ('+strat+'): backtested APR '+pctFmt(apr*100)+', '+trades+' trades. Simulated only.');
+}
+function renderBots(){
+  const gc=$('gridCoin'), bc=$('btCoin');
+  const list=coins.filter(c=>!c.isCommodity);
+  const opts=list.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' ('+esc(c.symbol.toUpperCase())+')</option>').join('');
+  if(gc){ const v=gc.value; gc.innerHTML=opts; if(v) gc.value=v; }
+  if(bc){ const v=bc.value; bc.innerHTML=opts; if(v) bc.value=v; }
+  const st=$('gridStatus');
+  if(st){
+    if(gridBot.on){ const c=coinById(gridBot.id); const val=gridBot.capital+(c?gridBot.qty*c.current_price:0); const pl=val-gridBot.amount;
+      st.innerHTML='<b>● Running (demo)</b> — '+esc(c?c.name:gridBot.id)+' · Range '+priceFmt(gridBot.lower)+' – '+priceFmt(gridBot.upper)+' · '+gridBot.grids+' grids<br>Capital: <b>'+money(gridBot.capital)+'</b> · Held: <b>'+qtyFmt(gridBot.qty)+'</b> · Value: <b>'+money(val)+'</b> · P/L: <b class="'+(pl>=0?'up':'down')+'">'+(pl>=0?'+':'')+money(pl)+'</b> · Trades: <b>'+gridBot.trades+'</b> · Wins: <b>'+gridBot.wins+'</b>';
+    } else { st.innerHTML='<b>○ Stopped</b> — no grid bot running. Set a range and amount above, then tap Start Grid Bot (demo).'; }
+  }
+  const dc=$('dcaBotCount'); if(dc) dc.textContent=dcas.length;
+  const gl=$('gridBotList');
+  if(gl){ const gb=acct.history.filter(h=>(h.name||'').includes('(Grid Bot)')).slice(0,10);
+    gl.innerHTML=gb.length?gb.map(h=>'<div class="row"><div><span class="pill '+h.side.toLowerCase()+'">'+h.side+'</span> <b>'+esc(h.sym.toUpperCase())+'/AUD</b> <span class="pill" style="background:rgba(37,99,235,.2);color:#93c5fd">GRID BOT</span><br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><b>'+money(h.total)+'</b><br><span class="note">'+qtyFmt(h.qty)+' @ '+priceFmt(h.price)+'</span></div></div>').join(''):'<p class="note">No grid bot trades yet — start the bot and it will trade as the demo price moves through your grid.</p>'; }
+}
 // ---- AI Trade (demo signal only — simulation, not real AI, not financial advice) ----
 let aiOn=false, aiSignalCache=null;
 function aiSignalFor(x){const spark=(x.sparkline_in_7d&&x.sparkline_in_7d.price)||[x.current_price];const avg=spark.reduce((a,b)=>a+b,0)/spark.length;const trend=(spark[spark.length-1]-spark[0])/spark[0]*100;const chg=x.price_change_percentage_24h||0;const above=x.current_price>avg;let dir,conf,reason;if(trend>0&&chg>=0){dir='up';conf=Math.min(88,62+Math.round(chg*3));reason='Demo trend is up '+pctFmt(trend)+' across the chart and '+pctFmt(chg)+' in 24h.';}else if(trend<0&&chg<=0){dir='down';conf=Math.min(88,62+Math.round(Math.abs(chg)*3));reason='Demo trend is down '+pctFmt(trend)+' across the chart and '+pctFmt(chg)+' in 24h.';}else if(above&&chg>0){dir='up';conf=64;reason='Price is above its recent average and up '+pctFmt(chg)+' in 24h (demo trend).';}else if(!above&&chg<0){dir='down';conf=64;reason='Price is below its recent average and down '+pctFmt(chg)+' in 24h (demo trend).';}else{dir='hold';conf=54;reason='Mixed demo trend — price and 24h change disagree, so the demo signal is Hold.';}return{dir:dir,conf:conf,reason:reason};}
@@ -637,10 +765,10 @@ if(tapFrac!=null&&tapPrice!=null){const px=tapFrac*(cv.width-58);const py=Math.m
 }
 function volFor(id){if(id==='bitcoin')return 0.00018;if(id==='ethereum')return 0.00023;if(id==='tether'||id==='usd-coin')return 0.00002;return 0.00045;}
 function randn(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
-function tick(){if(!coins.length)return;coins.forEach(c=>{(tickHist[c.id]=tickHist[c.id]||[]).push(c.current_price);if(tickHist[c.id].length>240)tickHist[c.id].shift();const anchor=live[c.id]?live[c.id].anchor:c.current_price;const mv=randn()*volFor(c.id)*c.current_price;let np=c.current_price+mv+(anchor-c.current_price)*0.002;c.current_price=Math.max(np,0.000001);if(c.sparkline_in_7d&&c.sparkline_in_7d.price){c.sparkline_in_7d.price.push(c.current_price);if(c.sparkline_in_7d.price.length>48)c.sparkline_in_7d.price.shift();}});$('liveClock').textContent=new Date().toLocaleTimeString('en-AU');accruePoolRewards();checkAlerts();checkLimitOrders();if(aiOn)renderAi();updateTradeUI();drawSpark();if($('tab-markets').classList.contains('on'))renderMarkets();if($('tab-wallet').classList.contains('on')){renderWallet();renderPortfolio();}if($('tab-reports').classList.contains('on'))renderDca();if($('tab-ai').classList.contains('on'))renderAiPage();}
+function tick(){if(!coins.length)return;coins.forEach(c=>{(tickHist[c.id]=tickHist[c.id]||[]).push(c.current_price);if(tickHist[c.id].length>240)tickHist[c.id].shift();const anchor=live[c.id]?live[c.id].anchor:c.current_price;const mv=randn()*volFor(c.id)*c.current_price;let np=c.current_price+mv+(anchor-c.current_price)*0.002;c.current_price=Math.max(np,0.000001);if(c.sparkline_in_7d&&c.sparkline_in_7d.price){c.sparkline_in_7d.price.push(c.current_price);if(c.sparkline_in_7d.price.length>48)c.sparkline_in_7d.price.shift();}});$('liveClock').textContent=new Date().toLocaleTimeString('en-AU');accruePoolRewards();checkAlerts();checkLimitOrders();runGridBot();if(aiOn)renderAi();updateTradeUI();drawSpark();if($('tab-markets').classList.contains('on'))renderMarkets();if($('tab-wallet').classList.contains('on')){renderWallet();renderPortfolio();}if($('tab-reports').classList.contains('on'))renderDca();if($('tab-ai').classList.contains('on'))renderAiPage();}
 async function loadPrices(){$('pairPrice').textContent='Loading…';const pb=$('priceBanner');if(pb){pb.style.display='block';pb.textContent='Loading live AUD prices…';}
 let _live=false;try{const cached=JSON.parse(sessionStorage.getItem('garland_cg')||'null');if(cached&&Date.now()-cached.t<45000&&Array.isArray(cached.m)&&cached.m.length){coins=cached.m.filter(c=>ALLOWED.includes(c.id));_live=true;}}catch(e){}if(!_live){try{const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=aud&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h');const m=await r.json();if(Array.isArray(m)&&m.length){try{sessionStorage.setItem('garland_cg',JSON.stringify({t:Date.now(),m:m}));}catch(e){}coins=m.filter(c=>ALLOWED.includes(c.id));demoMode=false;_live=true;}}catch(e){}}if(!_live){if(!coins.length)coins=demoCoins();demoMode=true;}$('feedBadge').textContent=demoMode?'● LIVE · demo A$ prices':'● LIVE AUD';$('feedSrc').textContent=demoMode?'Live AUD prices: CoinGecko unavailable — clearly labelled demo prices':'Live AUD prices: CoinGecko';
-  const pb2=$('priceBanner');if(pb2){if(demoMode){pb2.style.display='block';pb2.textContent='Prices unavailable — showing clearly labelled demo A$ prices. No live CoinGecko data right now.';}else{pb2.style.display='none';}}coins=coins.concat(commodityAssets().filter(cm=>!coins.some(c=>c.id===cm.id)));coins.forEach(c=>{live[c.id]={anchor:c.current_price};prevP[c.id]=c.current_price;});ensureLots();setTradeMode(tradeMode);renderChips();renderHoldings();renderMarkets();renderWallet();renderAlerts();renderReports();renderDca();renderPortfolio();renderPools();runDcaDue(false);updateTradeUI();drawSpark();}
+  const pb2=$('priceBanner');if(pb2){if(demoMode){pb2.style.display='block';pb2.textContent='Prices unavailable — showing clearly labelled demo A$ prices. No live CoinGecko data right now.';}else{pb2.style.display='none';}}coins=coins.concat(commodityAssets().filter(cm=>!coins.some(c=>c.id===cm.id)));coins.forEach(c=>{live[c.id]={anchor:c.current_price};prevP[c.id]=c.current_price;});ensureLots();setTradeMode(tradeMode);renderChips();renderHoldings();renderMarkets();renderWallet();renderAlerts();renderReports();renderDca();renderPortfolio();renderPools();renderBots();runDcaDue(false);updateTradeUI();drawSpark();}
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='inline-block';});
 $('installBtn').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none';}else{alert('To install: tap your browser menu (⋮) → “Add to Home screen” / “Install app”.');}});
@@ -650,7 +778,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
 // so commodities, Pool and prices are visible even offline or on a slow fetch.
 coins=demoCoins().concat(commodityAssets());
 coins.forEach(c=>{live[c.id]={anchor:c.current_price};prevP[c.id]=c.current_price;});
-try{applyUiMode();renderChips();renderHoldings();renderMarkets();renderWallet();renderAlerts();renderReports();renderDca();renderPortfolio();renderPools();renderLimitOrders();renderAiPage();updateTradeUI();drawSpark();}catch(e){}
+try{applyUiMode();renderChips();renderHoldings();renderMarkets();renderWallet();renderAlerts();renderReports();renderDca();renderPortfolio();renderPools();renderBots();renderLimitOrders();renderAiPage();updateTradeUI();drawSpark();}catch(e){}
 loadPrices();setInterval(tick,1000);setInterval(loadPrices,45000);
 </script>
 </body>

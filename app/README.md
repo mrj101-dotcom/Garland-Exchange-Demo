@@ -1,6 +1,6 @@
 # Xgo Exchange — Demo App
 
-**Version v1.8 — Buy & Sell hero, LIVE chart, full specs (11 Dec 2026).**
+**Version v1.9 — Automated Bots & Backtesting (11 Dec 2026).**
 
 > **Renamed 11 Dec 2026:** formerly **Garland Exchange**, renamed to **Xgo Exchange** at Joel's request. Demo only, not a licensed exchange. Name availability / ASIC / trademark check still needed before any real launch — no real money, no real trading, no KYC or custody.
 
@@ -13,15 +13,16 @@ Phone-first Progressive Web App version of the Xgo Exchange demo (formerly Garla
 - A$5,000,000 daily demo withdrawal / deposit limit (demo only — the starting balance is still A$10,000 virtual)
 - 32 AU spot pairs + 6 commodities, AUD only — **not** 350+ crypto, **not** USD/EUR/25+ currencies, **not** real trading
 
-## Full specs — v1.8 (everything we've talked about)
+## Full specs — v1.9 (everything we've talked about)
 
 - **Buy & Sell hero** — big "BUY & SELL" heading on a blue gradient, with a phone-mockup demo chart inside the app. Honest wording: "Buy & sell demo crypto in AUD. 32 AU spot pairs + commodities — demo only." No 350+ / USD / EUR claims.
 - **Simple / Expert mode** — Simple (default): big ▲ Trade Up / ▼ Trade Down, amount, price, P/L, Close. Expert: full pro layout — charts, Buy/Sell form, Market/Limit demo orders, order-book depth, Short/Long, Pool, Commodities.
 - **Up / Down trading** — ▲ Trade Up (green, demo long, price goes up) and ▼ Trade Down (red, demo short, price goes down), A$25/$50/$100/$500 quick amounts, P/L and Close button. Positions carry UP / DOWN tags.
-- **Short-term / Long-term** — toggle at the top of Trade, **and** ⚡ Short / 🌱 Long icons on the bottom nav (8 icons total: Short, Long, Markets, Wallet, Alerts, Reports, Pool, AI). Short-term: 1H chart by default, holding time, quick P/L. Long-term: 7D chart by default, days held, total P/L, "Hold" badge, DCA is long-term by default. Portfolio splits P/L into Short-term / Long-term; Markets shows 24h (short) and 7d (long) hints; alerts can be tagged Short/Long; reports tag every trade and total by horizon; CSV includes a horizon column.
+- **Short-term / Long-term** — toggle at the top of Trade, **and** ⚡ Short / 🌱 Long icons on the bottom nav (9 icons total: Short, Long, Markets, Wallet, Alerts, Reports, Pool, AI, Bots). Short-term: 1H chart by default, holding time, quick P/L. Long-term: 7D chart by default, days held, total P/L, "Hold" badge, DCA is long-term by default. Portfolio splits P/L into Short-term / Long-term; Markets shows 24h (short) and 7d (long) hints; alerts can be tagged Short/Long; reports tag every trade and total by horizon; CSV includes a horizon column.
 - **Liquidity Pool** — Pool tab: 4 demo pools — BTC/AUD (4.2% demo APY), ETH/AUD (5.8%), SOL/AUD (7.1%), USDT/AUD (3.0%). Deposit virtual AUD, demo rewards accrue slowly at the demo APY (not real income, not real yield, not real staking), Withdraw returns deposit + demo rewards as virtual AUD.
 - **Commodities (demo)** — Gold (XAU/AUD, per oz), Silver (XAG/AUD, per oz), Brent Oil (per barrel), Copper (per kg), Wheat (per tonne), Natural Gas (per MMBtu) at clearly labelled **demo AUD prices**, not live commodity-exchange prices. Trade like any other pair: Buy/Sell, Short/Long, chart, Portfolio, order history (tagged as commodities). No futures, no leverage.
 - **AI page** — separate 🤖 AI tab: demo AI signals for 8 coins (Trade Up / Trade Down / Hold, confidence %, reason from the demo chart trend) with a Follow AI button per coin, plus an AI trade history list (all AI trades tagged AI). AI trades both Up and Down. Simulation only, calculated locally from demo price history — no external AI, no real predictions, not financial advice. An AI Trade toggle is also on the Trade tab.
+- **Automated Bots & Backtesting (demo)** — separate 🦾 Bots tab: **Spot Grid bot** (set upper/lower price, grids, demo amount — buys as the price falls through grid lines, sells as it rises, virtual funds only, start/stop any time), **DCA bot** (linked in from Reports), and **Backtesting** (Spot Grid / DCA / Buy & Hold on the coin's demo 7-day price history — shows backtested APR, total demo return, trades and win rate, all labelled demo backtest, simulated, not real returns, not financial advice; past demo performance does not predict real results). No real bots, no real money, no guaranteed APR.
 - **NFTs (demo)** — original demo gallery only: Xgo Gold X, Outback Sun, Iron Helmet, Desert Bloom, Wave Rider, Starlight Roo (simple original shape art, no real artists/collections/copied images, no Ivy/Astiin images). Buy / Sell with virtual funds, no real NFTs, no real blockchain, no real money.
 - **Xgo Trail (unique to Xgo)** — your demo trades leave numbered dots on the chart, joined in order with a dashed gold line (trade 1, 2, 3…), plus a Trail list showing each trade in order with entry price and whether it is up or down now.
 - **Buy / Sell markers + High / Low dots** — green ▲ Buy and red ▼ Sell markers on the chart at the exact trade price/time, plus a marker list; gold ● High dot on your highest demo trade and blue ● Low dot on your lowest, with a High/Low summary under the chart.
@@ -33,7 +34,7 @@ Phone-first Progressive Web App version of the Xgo Exchange demo (formerly Garla
 - **A$5,000,000 daily demo limit** — withdrawals and deposits, demo only; starting balance stays A$10,000 virtual.
 - **A$10,000 virtual funds** — simulated trading with a 0.30% demo fee per trade; Quick Trade A$25 / $50 / $100 / $500; withdrawal simulation (AUD PayID/BSB or crypto to a demo address, pending → completed in a few seconds).
 - **3D electric-blue Xgo background screensaver** — CSS only, no libraries/images: a large transparent gold 3D ✕ logo, slowly rotating in 3D and drifting across the background like a screensaver (72s), with a futuristic grid + particles and an electric-blue (#00e5ff / #0099ff) lightning glow flickering around it. Opacity ~11%, behind all content, never blocks taps, text stays readable. `prefers-reduced-motion` disables the animation.
-- **Xgo branding v1.8** — ✕ XGO EXCHANGE header, gold X icons (192/512/maskable), manifest name "Xgo Exchange", DEMO · VIRTUAL FUNDS label throughout, dark theme, phone-first 100dvh layout, bottom nav, 44px+ touch buttons, "Check for update" button in the footer.
+- **Xgo branding v1.9** — ✕ XGO EXCHANGE header, gold X icons (192/512/maskable), manifest name "Xgo Exchange", DEMO · VIRTUAL FUNDS label throughout, dark theme, phone-first 100dvh layout, bottom nav, 44px+ touch buttons, "Check for update" button in the footer.
 
 ## Short-term vs Long-term (demo)
 
@@ -56,7 +57,7 @@ Note: the app must be served over HTTP(S) for the service worker and install pro
 
 ## Seeing an old version? (cache fix, v1.3+)
 
-The old service worker (v1) cached the app shell, so an installed / previously-opened copy kept showing the old version. v1.3+ fixes this: the service worker always fetches `index.html` from the network first, falling back to cache only when offline. If you still see an old version (no "v1.8" tag in the header, no Buy & Sell hero):
+The old service worker (v1) cached the app shell, so an installed / previously-opened copy kept showing the old version. v1.3+ fixes this: the service worker always fetches `index.html` from the network first, falling back to cache only when offline. If you still see an old version (no "v1.9" tag in the header, no Buy & Sell hero):
 
 1. In the app, tap **Check for update** in the footer, then reload.
 2. Or close the app fully (swipe it away from recent apps) and reopen it from the link — use the `?v=1.8` link to force a fresh copy.
