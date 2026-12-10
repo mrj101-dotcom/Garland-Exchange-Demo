@@ -1,6 +1,6 @@
 # Garland Exchange — Demo App
 
-**Version v1.4 — Short/Long bottom nav (11 Dec 2026).** The bottom nav now has 7 icons: ⚡ Short, 🌱 Long, Markets, Wallet, Alerts, Tax & Reports, Pool. Short opens Trade in Short-term mode (1H chart); Long opens Trade in Long-term mode (7D chart, Hold badge). The old single Trade icon is gone — Short/Long replace it.
+**Version v1.6 — Simple/Expert, Up/Down, Garland Trail, AI page, NFTs (11 Dec 2026).** Simple mode (default): big ▲ Trade Up / ▼ Trade Down, amount, price, P/L, Close. Expert mode: full pro layout — charts 15m/1H/24H/7D/30D + Line/Candles, Buy/Sell markers + High/Low dots, Market/Limit demo orders, order-book depth, Short/Long, Pool, Commodities. Garland Trail (original to Garland): your trades leave numbered dots joined in order on the chart. AI page: demo AI signals (Up/Down/Hold, confidence %) with Follow AI — simulation only, not financial advice, no real AI. NFTs: original demo gallery only (Garland Gold G, Outback Sun, Iron Helmet, Desert Bloom, Wave Rider, Starlight Roo), Buy/Sell with virtual funds, no real NFTs/blockchain. Bottom nav now has 8 icons: ⚡ Short, 🌱 Long, Markets, Wallet, Alerts, Tax & Reports, Pool, 🤖 AI.
 
 
 Phone-first Progressive Web App version of the Garland Exchange demo.
