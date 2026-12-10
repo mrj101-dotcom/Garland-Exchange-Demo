@@ -1,4 +1,7 @@
-# Garland Exchange — Demo App (PWA)
+# Garland Exchange — Demo App
+
+**Version v1.3 — Pool + Commodities + Short/Long (11 Dec 2026).**
+
 
 Phone-first Progressive Web App version of the Garland Exchange demo.
 **Demo only. No real money, no real trading, no KYC, no custody.**
@@ -6,7 +9,7 @@ Phone-first Progressive Web App version of the Garland Exchange demo.
 - AUD spot only — no futures, no leverage, no tokenised stocks, no privacy coins
 - Live AUD prices from CoinGecko (45s refresh, 1-second ticking between), clearly labelled demo prices if CoinGecko is unavailable
 - A$10,000 virtual funds, shared with the web demo (`localStorage` key `garland_exchange_v1`) — balances carry over between the demo site and the app
-- Tabs: Trade, Markets, Wallet, Alerts, Tax & Reports
+- Tabs: Trade, Markets, Wallet, Alerts, Tax & Reports, Pool (6 tabs)
 - Quick Trade (A$25 / $50 / $100 / $500), simulated Buy/Sell with a 0.30% demo fee
 - Withdrawal simulation: AUD via PayID/BSB or crypto to a demo address, pending → completed, A$5,000 daily demo limit
 - Price alerts checked against the live 1-second price
@@ -48,3 +51,15 @@ A sixth tab, **Pool**, lists 4 demo pools — BTC/AUD (4.2% demo APY), ETH/AUD (
 ## Commodities (demo)
 
 Markets has a **Commodities** section — Gold (XAU/AUD, per oz), Silver (XAG/AUD, per oz), Brent Oil (per barrel), Copper (per kg), Wheat (per tonne) and Natural Gas (per MMBtu) — at clearly labelled **demo AUD prices**, not live commodity-exchange prices. They trade like any other pair: Buy/Sell, Short-term/Long-term, chart, Portfolio and order history (tagged as commodities). No futures, no leverage.
+
+
+## Seeing an old version? (cache fix, v1.3)
+
+The old service worker (v1) cached the app shell, so an installed / previously-opened copy kept showing the old version. v1.3 fixes this: the service worker is now v3 and always fetches `index.html` from the network first, falling back to cache only when offline. If you still see an old version (no "v1.3" tag in the header, no Pool tab, no Commodities):
+
+1. In the app, tap **Check for update** in the footer, then reload.
+2. Or close the app fully (swipe it away from recent apps) and reopen it from the link.
+3. Or, in Chrome: ⋮ → Settings → Site settings → clear the site data for the app link, then reopen it.
+4. If it was added to the Home screen before v1.3, remove the old Home-screen icon and re-add it from the live link — that clears the old cached shell.
+
+The live link is https://mrj101-dotcom.github.io/Garland-Exchange-Demo/app/ — the version tag in the header/footer tells you at a glance which version you are on.

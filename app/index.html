@@ -91,7 +91,7 @@ nav button.on{color:var(--yellow)}
 <header>
   <div class="hrow">
     <div class="logo">◈ GARLAND<span> EXCHANGE</span></div>
-    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span>
+    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v1.3</span>
     <button id="installBtn">＋ Install app</button>
     <div class="bal"><span>Demo balance</span><b id="headBal">A$10,000.00</b></div>
   </div>
@@ -147,7 +147,7 @@ nav button.on{color:var(--yellow)}
   <h1>Markets</h1>
   <p class="note">AU-allowed spot pairs only, in AUD. Tap a pair to trade it. No futures, no leverage, no tokenised stocks, no privacy coins.</p>
   <input class="search" id="mktSearch" type="search" placeholder="Search coins — e.g. solana, morpho…" oninput="renderMarkets()">
-  <div class="card" id="marketList"><p class="note">Loading prices…</p></div>
+  <div class="card" id="marketList"><h2 style="margin:4px 0">Crypto — spot pairs</h2><p class="note">Loading live AUD prices…</p><h2 style="margin:14px 0 4px">Commodities — demo AUD prices</h2><p class="note">Gold, Silver, Oil, Copper, Wheat and Natural Gas at clearly labelled demo AUD prices — not live commodity-exchange prices.</p><div class="row"><div><b>Gold</b> <span class="sym">XAU/AUD · per oz</span></div><b>A$6,250.00</b></div><div class="row"><div><b>Silver</b> <span class="sym">XAG/AUD · per oz</span></div><b>A$78.50</b></div><div class="row"><div><b>Brent Oil</b> <span class="sym">BRENT/AUD · per barrel</span></div><b>A$118.00</b></div><div class="row"><div><b>Copper</b> <span class="sym">COPPER/AUD · per kg</span></div><b>A$15.40</b></div><div class="row"><div><b>Wheat</b> <span class="sym">WHEAT/AUD · per tonne</span></div><b>A$420.00</b></div><div class="row"><div><b>Natural Gas</b> <span class="sym">NATGAS/AUD · per MMBtu</span></div><b>A$5.80</b></div></div>
 </section>
 <!-- WALLET -->
 <section class="tab" id="tab-wallet">
@@ -233,7 +233,7 @@ nav button.on{color:var(--yellow)}
   <button data-tab="reports" aria-label="Tax and reports tab" onclick="showTab('reports')"><span class="ic" aria-hidden="true">🧾</span>Reports</button>
   <button data-tab="pool" aria-label="Liquidity pools tab" onclick="showTab('pool')"><span class="ic" aria-hidden="true">🏊</span>Pool</button>
 </nav>
-<footer style="display:none"></footer>
+<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Garland Exchange Demo App — v1.3 · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -369,12 +369,18 @@ function volFor(id){if(id==='bitcoin')return 0.00018;if(id==='ethereum')return 0
 function randn(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
 function tick(){if(!coins.length)return;coins.forEach(c=>{(tickHist[c.id]=tickHist[c.id]||[]).push(c.current_price);if(tickHist[c.id].length>240)tickHist[c.id].shift();const anchor=live[c.id]?live[c.id].anchor:c.current_price;const mv=randn()*volFor(c.id)*c.current_price;let np=c.current_price+mv+(anchor-c.current_price)*0.002;c.current_price=Math.max(np,0.000001);if(c.sparkline_in_7d&&c.sparkline_in_7d.price){c.sparkline_in_7d.price.push(c.current_price);if(c.sparkline_in_7d.price.length>48)c.sparkline_in_7d.price.shift();}});$('liveClock').textContent=new Date().toLocaleTimeString('en-AU');accruePoolRewards();checkAlerts();updateTradeUI();drawSpark();if($('tab-markets').classList.contains('on'))renderMarkets();if($('tab-wallet').classList.contains('on')){renderWallet();renderPortfolio();}if($('tab-reports').classList.contains('on'))renderDca();}
 async function loadPrices(){$('pairPrice').textContent='Loading…';const pb=$('priceBanner');if(pb){pb.style.display='block';pb.textContent='Loading live AUD prices…';}
-try{const cached=JSON.parse(sessionStorage.getItem('garland_cg')||'null');if(cached&&Date.now()-cached.t<45000&&Array.isArray(cached.m)&&cached.m.length){coins=cached.m.filter(c=>ALLOWED.includes(c.id));}}catch(e){}if(!coins.length){try{const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=aud&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h');const m=await r.json();if(Array.isArray(m)&&m.length){try{sessionStorage.setItem('garland_cg',JSON.stringify({t:Date.now(),m:m}));}catch(e){}coins=m.filter(c=>ALLOWED.includes(c.id));demoMode=false;}}catch(e){}}if(!coins.length){coins=demoCoins();demoMode=true;}$('feedBadge').textContent=demoMode?'● LIVE · demo A$ prices':'● LIVE AUD';$('feedSrc').textContent=demoMode?'Live AUD prices: CoinGecko unavailable — clearly labelled demo prices':'Live AUD prices: CoinGecko';
+let _live=false;try{const cached=JSON.parse(sessionStorage.getItem('garland_cg')||'null');if(cached&&Date.now()-cached.t<45000&&Array.isArray(cached.m)&&cached.m.length){coins=cached.m.filter(c=>ALLOWED.includes(c.id));_live=true;}}catch(e){}if(!_live){try{const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=aud&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h');const m=await r.json();if(Array.isArray(m)&&m.length){try{sessionStorage.setItem('garland_cg',JSON.stringify({t:Date.now(),m:m}));}catch(e){}coins=m.filter(c=>ALLOWED.includes(c.id));demoMode=false;_live=true;}}catch(e){}}if(!_live){if(!coins.length)coins=demoCoins();demoMode=true;}$('feedBadge').textContent=demoMode?'● LIVE · demo A$ prices':'● LIVE AUD';$('feedSrc').textContent=demoMode?'Live AUD prices: CoinGecko unavailable — clearly labelled demo prices':'Live AUD prices: CoinGecko';
   const pb2=$('priceBanner');if(pb2){if(demoMode){pb2.style.display='block';pb2.textContent='Prices unavailable — showing clearly labelled demo A$ prices. No live CoinGecko data right now.';}else{pb2.style.display='none';}}coins=coins.concat(commodityAssets().filter(cm=>!coins.some(c=>c.id===cm.id)));coins.forEach(c=>{live[c.id]={anchor:c.current_price};prevP[c.id]=c.current_price;});ensureLots();setTradeMode(tradeMode);renderChips();renderHoldings();renderMarkets();renderWallet();renderAlerts();renderReports();renderDca();renderPortfolio();renderPools();runDcaDue(false);updateTradeUI();drawSpark();}
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='inline-block';});
 $('installBtn').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none';}else{alert('To install: tap your browser menu (⋮) → “Add to Home screen” / “Install app”.');}});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+function checkForUpdate(){if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(r=>{if(r){r.update().then(()=>{const w=r.waiting||r.installing;if(w){w.postMessage('SKIP_WAITING');}});}setTimeout(()=>location.reload(),1200);}).catch(()=>location.reload());}else{location.reload();}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{if(r)r.update().catch(()=>{});}).catch(()=>{});});let _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!_swReloaded){_swReloaded=true;location.reload();}});}
+// Pre-render from built-in demo data immediately (before CoinGecko loads),
+// so commodities, Pool and prices are visible even offline or on a slow fetch.
+coins=demoCoins().concat(commodityAssets());
+coins.forEach(c=>{live[c.id]={anchor:c.current_price};prevP[c.id]=c.current_price;});
+try{renderChips();renderHoldings();renderMarkets();renderWallet();renderAlerts();renderReports();renderDca();renderPortfolio();renderPools();updateTradeUI();drawSpark();}catch(e){}
 loadPrices();setInterval(tick,1000);setInterval(loadPrices,45000);
 </script>
 </body>
