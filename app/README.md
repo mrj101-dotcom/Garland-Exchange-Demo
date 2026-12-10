@@ -12,6 +12,20 @@ Phone-first Progressive Web App version of the Garland Exchange demo.
 - Price alerts checked against the live 1-second price
 - Tax & Reports with CSV export (demo record only, not tax advice)
 
+## Short-term vs Long-term (demo)
+
+Trade has a **Short-term / Long-term** toggle at the top, and the choice is carried through the whole app:
+
+- **Short-term** — day-trade style. Quick buy/sell, 1H chart by default, holding time and quick profit/loss per trade, Close button on each position. Demo fee 0.30% per trade.
+- **Long-term** — hold style. 7D chart by default, days held and total P/L since you bought, positions carry a "Hold" badge, no pressure to sell. DCA (dollar-cost averaging) is a long-term strategy by default.
+- **Portfolio** splits total P/L into Short-term P/L and Long-term P/L.
+- **Markets** shows a Short/Long hint per coin: 24h change (short-term) and 7d change (long-term).
+- **Alerts** can be tagged Short-term or Long-term.
+- **Reports / order history** tags every trade Short-term or Long-term, with totals per type, and the trades CSV includes a horizon column.
+- Positions are listed separately under Short-term positions and Long-term positions, each showing coin, amount, buy price, current price, P/L, holding time, and a Sell/Close button.
+
+Both modes are demo only, AUD spot only, virtual funds only — no real money, no real trading, no futures, no leverage.
+
 ## Files
 
 - `index.html` — the whole app (single file, no build step)
@@ -26,3 +40,11 @@ Phone-first Progressive Web App version of the Garland Exchange demo.
 3. The Garland icon appears on the home screen and opens full-screen, like a real app. It needs HTTPS (or localhost) to install — a plain `file://` open will not offer install.
 
 Note: the app must be served over HTTP(S) for the service worker and install prompt to work. Opening `index.html` directly from a file will still run the trading demo, but without install/offline support.
+
+## Liquidity Pools (demo)
+
+A sixth tab, **Pool**, lists 4 demo pools — BTC/AUD (4.2% demo APY), ETH/AUD (5.8%), SOL/AUD (7.1%), USDT/AUD (3.0%). Deposit virtual AUD from your Wallet, demo rewards accrue slowly at the demo APY (not real income, not real yield, not real staking), and Withdraw returns your deposit + demo rewards to your Wallet as virtual AUD. No real money moves and no real coins are locked.
+
+## Commodities (demo)
+
+Markets has a **Commodities** section — Gold (XAU/AUD, per oz), Silver (XAG/AUD, per oz), Brent Oil (per barrel), Copper (per kg), Wheat (per tonne) and Natural Gas (per MMBtu) — at clearly labelled **demo AUD prices**, not live commodity-exchange prices. They trade like any other pair: Buy/Sell, Short-term/Long-term, chart, Portfolio and order history (tagged as commodities). No futures, no leverage.
