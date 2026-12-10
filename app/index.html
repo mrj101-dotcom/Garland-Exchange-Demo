@@ -28,7 +28,7 @@ input,select{font-family:inherit;font-size:16px}
 .up{color:var(--green)}.down{color:var(--red)}
 header{background:var(--panel2);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;flex:none}
 .hrow{display:flex;align-items:center;gap:8px}
-.logo{font-size:18px;font-weight:900;color:var(--yellow);white-space:nowrap}
+.logo{font-size:18px;font-weight:900;color:#38bdf8;white-space:nowrap;display:flex;align-items:center;gap:7px}.logo-mark{flex:none;filter:drop-shadow(0 0 6px rgba(0,229,255,.65))}.logo-text{color:#38bdf8}
 .logo span{color:var(--text)}
 .demo-pill{font-size:11px;font-weight:800;color:#c8a415;border:1px solid #4a3d08;background:#211b05;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .bal{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);line-height:1.3}
@@ -46,15 +46,15 @@ h1{font-size:20px;margin:2px 0 4px}h2{font-size:16px;margin:14px 0 6px}
 .pairchips button.on{background:var(--yellow);color:#111;border-color:var(--yellow)}
 .bigprice{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
 .chg{font-size:15px;font-weight:700}
-#spark{width:100%;height:200px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-top:8px;touch-action:manipulation;cursor:pointer}
+#spark{width:100%;height:220px;display:block;background:rgba(24,26,32,.45);border:1px solid var(--line);border-radius:8px;margin-top:8px;touch-action:manipulation;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 40px rgba(0,229,255,.05)}
 button{touch-action:manipulation}
 .pill.up{background:rgba(14,203,129,.15);color:var(--green)}.pill.down{background:rgba(246,70,93,.15);color:var(--red)}.pill.close{background:rgba(240,185,11,.15);color:var(--yellow)}
 .updown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .updown button{min-height:64px;font-size:18px;font-weight:900;border:0;border-radius:10px;color:#fff}
 .updown button.up{background:var(--green)}.updown button.down{background:var(--red)}
 body.ui-simple .expert-only{display:none!important}
-body.ui-simple #bottomNav{grid-template-columns:repeat(3,1fr)}
-body.ui-simple #bottomNav button[data-tab="markets"],body.ui-simple #bottomNav button[data-tab="wallet"],body.ui-simple #bottomNav button[data-tab="alerts"],body.ui-simple #bottomNav button[data-tab="reports"],body.ui-simple #bottomNav button[data-tab="pool"],body.ui-simple #bottomNav button[data-tab="bots"]{display:none}
+body.ui-simple #bottomNav{grid-template-columns:repeat(4,1fr)}
+body.ui-simple #bottomNav button[data-tab="markets"],body.ui-simple #bottomNav button[data-tab="wallet"],body.ui-simple #bottomNav button[data-tab="alerts"],body.ui-simple #bottomNav button[data-tab="reports"],body.ui-simple #bottomNav button[data-tab="pool"]{display:none}
 body.ui-expert .bigprice{font-size:44px}
 .updown button:active{transform:scale(.97)}
 .cta:active{transform:scale(.98)}
@@ -109,7 +109,7 @@ nav button.on{color:var(--yellow)}
 .xgo-drift{position:relative;animation:xgoScreensaver 72s ease-in-out infinite alternate;will-change:transform}
 .xgo-bolt{position:absolute;inset:-32%;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.38) 0%,rgba(0,229,255,.34) 24%,rgba(0,153,255,.18) 48%,transparent 68%);filter:blur(16px);opacity:.16;animation:xgoLightning 7s ease-in-out infinite}
 .xgo-tilt{position:relative;transform-style:preserve-3d;animation:xgoFloat 9s ease-in-out infinite}
-.xgo-x{font-size:clamp(260px,72vw,430px);line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(240,185,11,.55);text-shadow:0 0 16px rgba(240,185,11,.55),0 0 55px rgba(240,185,11,.30),0 0 130px rgba(56,189,248,.28);opacity:.11;transform:translateZ(46px);background:linear-gradient(135deg,rgba(240,185,11,.22),rgba(56,189,248,.10) 55%,rgba(240,185,11,.05));-webkit-background-clip:text;background-clip:text;animation:xgoGlowPulse 7s ease-in-out infinite}
+.xgo-x{font-size:clamp(260px,72vw,430px);line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(56,189,248,.65);text-shadow:0 0 16px rgba(0,229,255,.55),0 0 55px rgba(0,153,255,.30),0 0 130px rgba(56,189,248,.28);opacity:.11;transform:translateZ(46px);background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(0,229,255,.12) 55%,rgba(29,78,216,.08));-webkit-background-clip:text;background-clip:text;animation:xgoGlowPulse 7s ease-in-out infinite}
 .xgo-x-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(260px,72vw,430px);line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(56,189,248,.35);opacity:.06;transform:translateZ(-52px) scale(1.04)}
 @keyframes xgoSpin{from{transform:rotateY(-32deg)}50%{transform:rotateY(32deg)}to{transform:rotateY(-32deg)}}
 @keyframes xgoScreensaver{0%{transform:translate(-14vw,-9vh) scale(.96)}25%{transform:translate(10vw,-12vh) scale(1.02)}50%{transform:translate(14vw,8vh) scale(.98)}75%{transform:translate(-10vw,10vh) scale(1.03)}100%{transform:translate(-14vw,-9vh) scale(.96)}}
@@ -117,6 +117,14 @@ nav button.on{color:var(--yellow)}
 @keyframes xgoDrift{from{background-position:0 0,40px 70px,80px 20px}to{background-position:120px 120px,220px 250px,170px 110px}}
 @keyframes xgoLightning{0%,86%,100%{opacity:.14}88%{opacity:.30}89.5%{opacity:.08}91%{opacity:.34}93%{opacity:.15}94.5%{opacity:.26}}
 @keyframes xgoGlowPulse{0%,100%{text-shadow:0 0 16px rgba(0,229,255,.45),0 0 55px rgba(0,153,255,.28),0 0 130px rgba(0,229,255,.22)}50%{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 70px rgba(0,229,255,.42),0 0 150px rgba(0,153,255,.30)}}
+.coin-icon{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.18);text-transform:uppercase;letter-spacing:.5px}
+.coin-icon.sm{width:34px;height:34px;font-size:14px}
+.tp-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.tp-tabs button{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:8px 14px;font-weight:700;font-size:13px;min-height:36px}
+.tp-tabs button.on{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.tp-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #232932;cursor:pointer}
+.tp-row:last-child{border-bottom:0}
+.tp-row:active{background:rgba(255,255,255,.04)}
 .buy-sell-hero{background:linear-gradient(180deg,#1e40af 0%,#1d4ed8 45%,#0b1e5b 100%);border-radius:16px;padding:22px 16px 16px;text-align:center;margin:4px 0 12px;overflow:hidden}
 .buy-sell-hero h2{font-size:26px;letter-spacing:3px;margin:0 0 8px;color:#fff}
 .hero-sub{font-size:17px;font-weight:800;color:#fff;line-height:1.4;margin:0 0 14px}
@@ -139,8 +147,8 @@ header,main,nav,footer{position:relative;z-index:1}
 </div>
 <header>
   <div class="hrow">
-    <div class="logo">✕ XGO<span> EXCHANGE</span></div>
-    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v1.9</span>
+    <div class="logo"><svg class="logo-mark" viewBox="0 0 48 48" width="34" height="34" role="img" aria-label="Xgo logo — glowing blue 3D X on a pedestal"><defs><linearGradient id="xgoXg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><linearGradient id="xgoPg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0b2a5b"/></linearGradient><filter id="xgoGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="24" cy="41" rx="13" ry="3.2" fill="url(#xgoPg)" stroke="#7dd3fc" stroke-width=".8" opacity=".95"/><ellipse cx="24" cy="41" rx="8.5" ry="1.8" fill="none" stroke="#a5f3fc" stroke-width=".6" opacity=".8"/><g filter="url(#xgoGlow)" stroke-linecap="round" stroke="url(#xgoXg)" stroke-width="6.5"><line x1="13" y1="9" x2="35" y2="31"/><line x1="35" y1="9" x2="13" y2="31"/></g><g stroke-linecap="round" stroke="#e0f2fe" stroke-width="1.6" opacity=".85"><line x1="13" y1="9" x2="24" y2="20"/><line x1="35" y1="9" x2="24" y2="20"/></g></svg><span class="logo-text">XGO<span> EXCHANGE</span></span></div>
+    <span class="demo-pill">DEMO · VIRTUAL FUNDS</span><span id="appVersionTag" style="font-size:11px;font-weight:800;color:var(--yellow);white-space:nowrap">v2.2</span>
     <button id="installBtn">＋ Install app</button>
     <div class="bal"><span>Demo balance</span><b id="headBal">A$10,000.00</b></div>
   </div>
@@ -211,7 +219,7 @@ header,main,nav,footer{position:relative;z-index:1}
       <button id="typeCandles" onclick="setChartType('candles',this)">Candles</button>
     </div>
     <canvas id="spark" class="expert-only" width="640" height="220" onclick="chartTap(event)"></canvas>
-    <div class="note expert-only" id="chartLegend" style="font-size:11px;margin-top:6px"><span style="color:var(--green);font-weight:800">▲ Buy</span> · <span style="color:var(--red);font-weight:800">▼ Sell</span> · <span style="color:var(--yellow);font-weight:800">● High</span> · <span style="color:#38bdf8;font-weight:800">● Low</span></div>
+    <div class="note expert-only" id="chartLegend" style="font-size:11px;margin-top:6px">3D stairway · transparent glass steps · <span style="color:var(--green);font-weight:800">▲ Buy</span> · <span style="color:var(--red);font-weight:800">▼ Sell</span> · <span style="color:var(--yellow);font-weight:800">● High</span> · <span style="color:#38bdf8;font-weight:800">● Low</span></div>
     <div class="note expert-only" id="chartTap" style="font-size:11px">Tap the chart to see a price.</div>
     <div class="note expert-only" id="highLowSummary" style="font-size:12px;margin-top:6px">No demo trades yet — your highest and lowest trade prices will show here.</div>
   </div>
@@ -294,6 +302,16 @@ header,main,nav,footer{position:relative;z-index:1}
   <h1>Markets</h1>
   <p class="note">AU-allowed spot pairs only, in AUD. Tap a pair to trade it. No futures, no leverage, no tokenised stocks, no privacy coins.</p>
   <input class="search" id="mktSearch" type="search" placeholder="Search coins — e.g. solana, morpho…" oninput="renderMarkets()">
+  <div class="card" id="topPerfCard">
+    <h2 style="margin:4px 0">Top Performers <span class="note">demo · AUD</span></h2>
+    <div class="tp-tabs" id="topPerfTabs">
+      <button data-tp="trending" class="on" onclick="setTpTab('trending')">Trending</button>
+      <button data-tp="new" onclick="setTpTab('new')">New</button>
+      <button data-tp="gainers" onclick="setTpTab('gainers')">Gainers</button>
+      <button data-tp="losers" onclick="setTpTab('losers')">Losers</button>
+    </div>
+    <div id="topPerfList"><p class="note">Loading top performers…</p></div>
+  </div>
   <div class="card" id="marketList"><h2 style="margin:4px 0">Crypto — spot pairs</h2><p class="note">Loading live AUD prices…</p><h2 style="margin:14px 0 4px">Commodities — demo AUD prices</h2><p class="note">Gold, Silver, Oil, Copper, Wheat and Natural Gas at clearly labelled demo AUD prices — not live commodity-exchange prices.</p><div class="row"><div><b>Gold</b> <span class="sym">XAU/AUD · per oz</span></div><b>A$6,250.00</b></div><div class="row"><div><b>Silver</b> <span class="sym">XAG/AUD · per oz</span></div><b>A$78.50</b></div><div class="row"><div><b>Brent Oil</b> <span class="sym">BRENT/AUD · per barrel</span></div><b>A$118.00</b></div><div class="row"><div><b>Copper</b> <span class="sym">COPPER/AUD · per kg</span></div><b>A$15.40</b></div><div class="row"><div><b>Wheat</b> <span class="sym">WHEAT/AUD · per tonne</span></div><b>A$420.00</b></div><div class="row"><div><b>Natural Gas</b> <span class="sym">NATGAS/AUD · per MMBtu</span></div><b>A$5.80</b></div></div>
   <div class="msg" id="nftMsg" role="status"></div>
   <div class="card" id="nftList"><p class="note">Loading demo NFTs…</p></div>
@@ -385,7 +403,7 @@ header,main,nav,footer{position:relative;z-index:1}
   <button data-tab="ai" aria-label="AI trading page" onclick="showTab('ai')"><span class="ic" aria-hidden="true">🤖</span>AI</button>
   <button data-tab="bots" aria-label="Automated bots and backtesting" onclick="showTab('bots')"><span class="ic" aria-hidden="true">🦾</span>Bots</button>
 </nav>
-<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Xgo Exchange Demo App — v1.9 · Automated Bots &amp; Backtesting · Buy &amp; Sell hero · LIVE/1H/8H/1D/1W/1M chart · Simple/Expert · Up/Down · Xgo Trail · AI · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
+<footer style="flex:none;text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)"><span id="appVersion">Xgo Exchange Demo App — v2.2 · New blue 3D X logo · Top Performers · coin icons · 3D Stairway Chart · Automated Bots &amp; Backtesting · Buy &amp; Sell hero · LIVE/1H/8H/1D/1W/1M chart · Simple/Expert · Up/Down · Xgo Trail · AI · Pool + Commodities + Short/Long · updated 11 Dec 2026</span><br><span>Demo only — A$10,000 virtual funds, no real money.</span> <button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px;margin-left:6px" onclick="checkForUpdate()">Check for update</button></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -444,7 +462,7 @@ function position(id){return acct.positions[id]||{qty:0,avg:0};}
 function totalValue(){let t=acct.cash;for(const id in acct.positions){const c=coinById(id);if(c)t+=acct.positions[id].qty*c.current_price;}return t;}
 function syncNav(t){document.querySelectorAll('#bottomNav button').forEach(b=>{const isTab=b.dataset.tab===t;const modeOk=!b.dataset.mode||b.dataset.mode===tradeMode;b.classList.toggle('on',isTab&&modeOk);});}
 function showTradeMode(m){setTradeMode(m);showTab('trade');}
-function showTab(t){document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('on'));$('tab-'+t).classList.add('on');syncNav(t);if(t==='markets')renderMarkets();if(t==='wallet')renderWallet();if(t==='alerts')renderAlerts();if(t==='reports'){renderReports();renderDca();}if(t==='pool')renderPools();if(t==='wallet')renderPortfolio();if(t==='ai')renderAiPage();if(t==='bots')renderBots();window.scrollTo(0,0);}
+function showTab(t){document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('on'));const sec=$('tab-'+t);if(!sec)return;sec.classList.add('on');syncNav(t);if(t==='markets')renderMarkets();if(t==='wallet')renderWallet();if(t==='alerts')renderAlerts();if(t==='reports'){renderReports();renderDca();}if(t==='pool')renderPools();if(t==='wallet')renderPortfolio();if(t==='ai')renderAiPage();if(t==='bots')renderBots();window.scrollTo(0,0);}
 function setSide(s){side=s;$('buySeg').className=s==='buy'?'buy-on':'';$('sellSeg').className=s==='sell'?'sell-on':'';updateTradeUI();}
 // ---- Simple / Expert UI mode ----
 let uiMode='simple';
@@ -663,9 +681,26 @@ function ensureNfts(){if(!Array.isArray(acct.nfts))acct.nfts=[];return acct.nfts
 function renderNfts(){const el=$('nftList');if(!el)return;const owned=ensureNfts();el.innerHTML='<h2 style="margin:4px 0">NFTs — demo gallery</h2><p class="note">Original demo NFTs only — no real NFTs, no real blockchain, no real money. Buy / Sell with virtual funds (demo).</p>'+NFTS.map((n,i)=>{const isOwned=owned.some(o=>o.id===n.id);return '<div class="row"><div><span style="font-size:28px;color:'+n.color+'">'+n.art+'</span> <b>'+esc(n.name)+'</b><br><span class="note">'+esc(n.desc)+' · Owner: '+(isOwned?'You (demo)':'Xgo Demo Gallery')+'</span></div><div style="text-align:right"><b>'+money(n.price)+'</b><br>'+(isOwned?'<button style="margin-top:6px" onclick="sellNft('+i+')">Sell (demo)</button>':'<button style="margin-top:6px" onclick="buyNft('+i+')">Buy (demo)</button>')+'</div></div>';}).join('');}
 function buyNft(i){const n=NFTS[i];if(!n)return;const owned=ensureNfts();if(owned.some(o=>o.id===n.id))return showMsg('nftMsg','You already own “'+n.name+'” (demo).',true);const fee=n.price*0.003,total=n.price+fee;if(total>acct.cash)return showMsg('nftMsg','Not enough virtual AUD — “'+n.name+'” costs '+money(total)+' with fee. You have '+money(acct.cash)+'.',true);acct.cash-=total;owned.push({id:n.id,name:n.name,price:n.price,t:Date.now()});acct.history.unshift({t:Date.now(),side:'BUY',sym:'NFT',name:n.name+' (NFT, demo)',qty:1,price:n.price,total:total,fee:fee,horizon:tradeMode,kind:'nft'});saveAcct();renderNfts();renderHoldings();updateTradeUI();showMsg('nftMsg','Demo NFT bought: “'+n.name+'” for '+money(total)+' (fee '+money(fee)+'). Virtual funds only — no real NFT, no blockchain.');}
 function sellNft(i){const n=NFTS[i];if(!n)return;const owned=ensureNfts();const idx=owned.findIndex(o=>o.id===n.id);if(idx<0)return showMsg('nftMsg','You do not own “'+n.name+'” yet (demo).',true);const fee=n.price*0.003,net=n.price-fee;acct.cash+=net;owned.splice(idx,1);acct.history.unshift({t:Date.now(),side:'SELL',sym:'NFT',name:n.name+' (NFT, demo)',qty:1,price:n.price,total:net,fee:fee,horizon:tradeMode,kind:'nft'});saveAcct();renderNfts();renderHoldings();updateTradeUI();showMsg('nftMsg','Demo NFT sold: “'+n.name+'” for '+money(net)+' (fee '+money(fee)+'). Virtual funds only.');}
+// ---- Round coin icons: original CSS circles (coloured disc + symbol letter), no copied logos, no external images ----
+const COIN_STYLE={'bitcoin':['#f7931a','#fff'],'ethereum':['#627eea','#fff'],'solana':['#9945ff','#fff'],'tether':['#26a17b','#fff'],'ripple':['#346aa9','#fff'],'binancecoin':['#f0b90b','#111'],'dogecoin':['#c2a633','#111'],'cardano':['#0033ad','#fff'],'chainlink':['#2a5ada','#fff'],'avalanche-2':['#e84142','#fff'],'polkadot':['#e6007a','#fff'],'litecoin':['#345d9d','#fff'],'uniswap':['#ff007a','#fff'],'near':['#00c08a','#111'],'morpho':['#2973ff','#fff'],'memecore':['#7c3aed','#fff'],'kaspa':['#5fb8a6','#111'],'tron':['#eb0029','#fff'],'stellar':['#7d00ff','#fff'],'shiba-inu':['#ff6b35','#fff'],'hedera-hashgraph':['#8259ef','#fff'],'bitcoin-cash':['#0ac18e','#111'],'usd-coin':['#2775ca','#fff'],'sui':['#4da2ff','#fff'],'aptos':['#00b894','#111'],'arbitrum':['#28a0f0','#fff'],'optimism':['#ff0420','#fff'],'cosmos':['#4b5b7a','#fff'],'filecoin':['#0090ff','#fff'],'internet-computer':['#f15a24','#fff'],'the-graph':['#6f4cff','#fff'],'aave':['#b6509e','#fff'],'xau':['#d4af37','#111'],'xag':['#9aa5b1','#111'],'brent':['#1f2937','#fff'],'copper':['#b87333','#fff'],'wheat':['#eab308','#111'],'natgas':['#38bdf8','#111']};
+function coinStyle(c){const m=COIN_STYLE[c.id];if(m)return m;let h=0;for(const ch of (c.symbol||'?'))h=(h*31+ch.charCodeAt(0))%360;return ['hsl('+h+',65%,45%)','#fff'];}
+function coinIcon(c,small){const st=coinStyle(c);const letters=c.isCommodity?c.symbol.slice(0,2).charAt(0).toUpperCase()+c.symbol.slice(1,2).toLowerCase():(c.symbol||'?').slice(0,1).toUpperCase();return '<span class="coin-icon'+(small?' sm':'')+'" style="background:'+st[0]+';color:'+st[1]+'" aria-hidden="true">'+esc(letters)+'</span>';}
+// ---- Top Performers: Trending / New / Gainers / Losers (demo AUD prices) ----
+let tpTab='trending';
+const TP_NEW=['morpho','memecore','kaspa','sui','aptos','arbitrum','optimism','the-graph'];
+function tpList(){const crypto=coins.filter(c=>!c.isCommodity);const chg=c=>c.price_change_percentage_24h||0;
+  if(tpTab==='trending')return [...crypto].sort((a,b)=>Math.abs(chg(b))-Math.abs(chg(a))).slice(0,5);
+  if(tpTab==='new')return crypto.filter(c=>TP_NEW.includes(c.id)).slice(0,5);
+  if(tpTab==='gainers')return [...crypto].filter(c=>chg(c)>0).sort((a,b)=>chg(b)-chg(a)).slice(0,5);
+  return [...crypto].filter(c=>chg(c)<0).sort((a,b)=>chg(a)-chg(b)).slice(0,5);}
+function renderTopPerformers(){const el=$('topPerfList');if(!el)return;const list=tpList();
+  el.innerHTML=list.length?list.map(c=>{const chg=c.price_change_percentage_24h||0;return '<div class="tp-row" onclick="pick(\''+c.id+'\');showTab(\'trade\')">'+coinIcon(c)+'<div style="flex:1;min-width:0"><b>'+esc(c.symbol.toUpperCase())+'/AUD</b><br><span class="note">'+esc(c.name)+'</span></div><div style="text-align:right"><b>'+priceFmt(c.current_price)+'</b><br><span class="'+(chg>=0?'up':'down')+'">'+pctFmt(chg)+'</span></div></div>';}).join(''):'<p class="note">No coins in this list right now (demo).</p>';
+  document.querySelectorAll('#topPerfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tp===tpTab));}
+function setTpTab(t){tpTab=t;renderTopPerformers();}
 function renderMarkets(){const q=($('mktSearch').value||'').toLowerCase();const list=coins.filter(c=>!q||c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));
-  const rowHtml=c=>{const chg=c.price_change_percentage_24h||0;const sp=(c.sparkline_in_7d&&c.sparkline_in_7d.price)||[];const chg7=sp.length>1?((sp[sp.length-1]-sp[0])/sp[0]*100):0;return '<div class="row" onclick="pick(\''+c.id+'\');showTab(\'trade\')"><div><b>'+esc(c.name)+'</b> '+(c.isCommodity?'<span class="pill" style="background:rgba(240,185,11,.15);color:var(--yellow)">COMMODITY · demo price</span>':'')+' <span class="sym">'+esc(c.symbol.toUpperCase())+'/AUD'+(c.unit?' · '+esc(c.unit):'')+'</span><br><span class="note">⚡ Short 24h: <span class="'+(chg>=0?'up':'down')+'">'+pctFmt(chg)+'</span> · 🌱 Long 7d: <span class="'+(chg7>=0?'up':'down')+'">'+pctFmt(chg7)+'</span></span></div><div style="text-align:right"><b>'+priceFmt(c.current_price)+'</b><br><span class="'+(chg>=0?'up':'down')+'">'+pctFmt(chg)+'</span></div></div>';};
+  const rowHtml=c=>{const chg=c.price_change_percentage_24h||0;const sp=(c.sparkline_in_7d&&c.sparkline_in_7d.price)||[];const chg7=sp.length>1?((sp[sp.length-1]-sp[0])/sp[0]*100):0;return '<div class="row" onclick="pick(\''+c.id+'\');showTab(\'trade\')"><div style="display:flex;gap:10px;align-items:center">'+coinIcon(c,'sm')+'<div><b>'+esc(c.name)+'</b> '+(c.isCommodity?'<span class="pill" style="background:rgba(240,185,11,.15);color:var(--yellow)">COMMODITY · demo price</span>':'')+' <span class="sym">'+esc(c.symbol.toUpperCase())+'/AUD'+(c.unit?' · '+esc(c.unit):'')+'</span><br><span class="note">⚡ Short 24h: <span class="'+(chg>=0?'up':'down')+'">'+pctFmt(chg)+'</span> · 🌱 Long 7d: <span class="'+(chg7>=0?'up':'down')+'">'+pctFmt(chg7)+'</span></span></div><div style="text-align:right"><b>'+priceFmt(c.current_price)+'</b><br><span class="'+(chg>=0?'up':'down')+'">'+pctFmt(chg)+'</span></div></div>';};
   const crypto=list.filter(c=>!c.isCommodity), comm=list.filter(c=>c.isCommodity);
+  renderTopPerformers();
   $('marketList').innerHTML=list.length?'<h2 style="margin:4px 0">Crypto — spot pairs</h2>'+(crypto.length?crypto.map(rowHtml).join(''):'<p class="note">No crypto matches.</p>')+'<h2 style="margin:14px 0 4px">Commodities — demo AUD prices</h2><p class="note">Gold, Silver, Oil, Copper, Wheat and Natural Gas at clearly labelled demo AUD prices — not live commodity-exchange prices. Trade them like any other pair: Buy / Sell, Short-term / Long-term. No futures, no leverage.</p>'+(comm.length?comm.map(rowHtml).join(''):'<p class="note">No commodities match.</p>'):'<p class="note">No coins match that search.</p>';renderNfts();}
 function renderWallet(){const hold=totalValue()-acct.cash;$('wTotal').textContent=money(totalValue());$('wCash').textContent=money(acct.cash);$('wHold').textContent=money(hold);const today=new Date().toDateString();const out=wds.filter(w=>new Date(w.t).toDateString()===today).reduce((s,w)=>s+w.amt,0);$('wOut').textContent=money(out);let html='<div class="row"><div><b>Australian Dollar</b> <span class="sym">AUD</span></div><b>'+money(acct.cash)+'</b></div>';for(const id in acct.positions){const c=coinById(id);const p=acct.positions[id];html+='<div class="row"><div><b>'+esc(c?c.name:id)+'</b> <span class="sym">'+esc(c?c.symbol.toUpperCase():'')+'</span></div><div style="text-align:right"><b>'+qtyFmt(p.qty)+'</b><br><span class="note">'+money(c?p.qty*c.current_price:0)+'</span></div></div>';}$('walletList').innerHTML=html;$('wdCoin').innerHTML=Object.keys(acct.positions).map(id=>{const c=coinById(id);return '<option value="'+id+'">'+esc(c?c.name:id)+' ('+qtyFmt(acct.positions[id].qty)+')</option>';}).join('')||'<option value="">— no crypto held —</option>';$('wdList').innerHTML=wds.length?wds.slice(0,10).map(w=>'<div class="row"><div><b>'+esc(w.label)+'</b><br><span class="note">'+new Date(w.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><b>'+money(w.amt)+'</b><br><span class="pill '+(w.status==='completed'?'done':'pend')+'">'+w.status.toUpperCase()+'</span></div></div>').join(''):'<p class="note">No demo withdrawals yet.</p>';}
 let wdArmed=false, wdArmTimer=null;
@@ -750,14 +785,57 @@ function renderMarkers(){
   el.innerHTML=list.map(h=>'<div class="row"><div><span class="pill '+h.side.toLowerCase()+'">'+(h.side==='BUY'?'▲ BUY':'▼ SELL')+'</span> '+(h.horizon?'<span class="pill '+(h.horizon==='short'?'st':'lt')+'">'+(h.horizon==='short'?'SHORT-TERM':'LONG-TERM')+'</span> ':'')+(h.kind==='commodity'?'<span class="pill" style="background:rgba(240,185,11,.15);color:var(--yellow)">COMMODITY</span> ':'')+'<b>'+esc(h.sym.toUpperCase())+'/AUD</b><br><span class="note">'+new Date(h.t).toLocaleString('en-AU')+'</span></div><div style="text-align:right"><b>'+money(h.total)+'</b><br><span class="note">'+qtyFmt(h.qty)+' @ '+priceFmt(h.price)+'</span></div></div>').join('');
 }
 function drawSpark(){const x=coinById(selectedId);const cv=$('spark');if(!x||!cv)return;const ctx=cv.getContext('2d');const data=chartDataFor(x);window._chartData=data.slice();if(data.length<2){if(ctx)ctx.clearRect(0,0,cv.width,cv.height);return;}const min=Math.min(...data),max=Math.max(...data),rg=(max-min)||1;window._chartMin=min;window._chartMax=max;if(!ctx){window._chartMarkers=chartMarkersFor(x).map(m=>({side:m.h.side,price:m.h.price,t:m.h.t,frac:m.frac}));const _hl=highLowFor(x);window._highLow=_hl?{high:{side:_hl.high.h.side,price:_hl.high.h.price,t:_hl.high.h.t,frac:_hl.high.frac},low:{side:_hl.low.h.side,price:_hl.low.h.price,t:_hl.low.h.t,frac:_hl.low.frac}}:null;window._trail=trailFor(x).map((h,i)=>({n:i+1,side:h.side,price:h.price,t:h.t}));renderTrail();return;}ctx.clearRect(0,0,cv.width,cv.height);
-if(chartType==='candles'){
-  // Demo candles: group the series into 12 candles (open/high/low/close each).
-  const n=12, per=Math.max(1,Math.floor(data.length/n));
-  for(let k=0;k<n;k++){const seg=data.slice(k*per,(k+1)*per||undefined);if(!seg.length)continue;const o=seg[0],c=seg[seg.length-1],hi=Math.max(...seg),lo=Math.min(...seg);const bx=(k+0.5)/n*cv.width, bw=Math.max(4,cv.width/n*0.55);const y=v=>cv.height-8-((v-min)/rg)*(cv.height-16);ctx.strokeStyle=c>=o?'#0ecb81':'#f6465d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,y(hi));ctx.lineTo(bx,y(lo));ctx.stroke();ctx.fillStyle=c>=o?'#0ecb81':'#f6465d';ctx.fillRect(bx-bw/2,y(Math.max(o,c)),bw,Math.max(2,Math.abs(y(o)-y(c))));}
-}else{
-  const plotW=cv.width-58;ctx.beginPath();data.forEach((v,i)=>{const px=i/(data.length-1)*plotW;const py=cv.height-8-((v-min)/rg)*(cv.height-16);i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(plotW,cv.height-8);ctx.lineTo(0,cv.height-8);ctx.closePath();const _g=ctx.createLinearGradient?ctx.createLinearGradient(0,0,0,cv.height):null;if(_g){_g.addColorStop(0,'rgba(56,189,248,.22)');_g.addColorStop(1,'rgba(56,189,248,0)');ctx.fillStyle=_g;ctx.fill();}
+// ---- 3D stairway chart (transparent glass steps, canvas only) ----
+// Each price step is a see-through glass block: a glowing top face, a
+// translucent front face and a darker side face, extruded up-right by
+// (D3X, D3Y) so the chart reads as stairs climbing in 3D. Fills stay
+// low-opacity so the electric-blue Xgo background shows through.
+const D3X=12, D3Y=-10, plotW=cv.width-58;
+const y=v=>cv.height-8-((v-min)/rg)*(cv.height-16);
+const floorY=cv.height-8;
+window._chart3d={mode:chartType,transparent:true,depth:{x:D3X,y:D3Y},steps:chartType==='candles'?12:28};
+// 3D floor: faint glass floor under the stairs, in perspective.
+ctx.save();
+ctx.beginPath();ctx.moveTo(0,floorY);ctx.lineTo(plotW,floorY);ctx.lineTo(plotW+D3X,floorY+D3Y);ctx.lineTo(D3X,floorY+D3Y);ctx.closePath();
+ctx.fillStyle='rgba(56,189,248,.06)';ctx.fill();ctx.strokeStyle='rgba(56,189,248,.25)';ctx.lineWidth=1;ctx.stroke();
+for(let g=1;g<=3;g++){const gy=floorY-((floorY-14)/4)*g;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(plotW,gy);ctx.lineTo(plotW+D3X,gy+D3Y);ctx.lineTo(D3X,gy+D3Y);ctx.closePath();ctx.strokeStyle='rgba(56,189,248,.07)';ctx.stroke();}
+ctx.restore();
+function glassBlock(x0,x1,topY,botY,up){
+  // side face (right, darker glass)
+  ctx.beginPath();ctx.moveTo(x1,topY);ctx.lineTo(x1+D3X,topY+D3Y);ctx.lineTo(x1+D3X,botY+D3Y);ctx.lineTo(x1,botY);ctx.closePath();
+  ctx.fillStyle=up?'rgba(14,203,129,.10)':'rgba(246,70,93,.10)';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.stroke();
+  // front face (translucent glass — see-through)
+  ctx.beginPath();ctx.rect(x0,topY,Math.max(1,x1-x0),Math.max(1,botY-topY));ctx.closePath();
+  ctx.fillStyle=up?'rgba(14,203,129,.20)':'rgba(246,70,93,.20)';ctx.fill();
+  ctx.strokeStyle=up?'rgba(14,203,129,.55)':'rgba(246,70,93,.55)';ctx.stroke();
+  // top face (brightest, glowing edge — the stair tread)
+  ctx.beginPath();ctx.moveTo(x0,topY);ctx.lineTo(x1,topY);ctx.lineTo(x1+D3X,topY+D3Y);ctx.lineTo(x0+D3X,topY+D3Y);ctx.closePath();
+  ctx.fillStyle=up?'rgba(14,203,129,.38)':'rgba(246,70,93,.38)';ctx.fill();
+  ctx.save();ctx.shadowColor=up?'#0ecb81':'#f6465d';ctx.shadowBlur=8;ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
 }
-(function(){const plotW=cv.width-58;const y=v=>cv.height-8-((v-min)/rg)*(cv.height-16);const last=data[data.length-1];ctx.save();ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillStyle='#9aa5b1';[max,min+(max-min)*0.66,min+(max-min)*0.33,min].forEach(v=>{ctx.fillText(priceFmt(v),plotW+6,y(v)+4);});ctx.setLineDash([6,4]);ctx.strokeStyle='rgba(229,231,235,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y(last));ctx.lineTo(plotW,y(last));ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(plotW,y(last),6,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#2563eb';ctx.stroke();ctx.fillStyle='#2563eb';ctx.fillRect(plotW+2,y(last)-9,54,18);ctx.fillStyle='#fff';ctx.font='bold 10px sans-serif';ctx.fillText(priceFmt(last),plotW+5,y(last)+4);window._chartAxis={max:max,min:min,last:last,plotW:plotW};ctx.restore();})();
+if(chartType==='candles'){
+  // Demo candles as 3D glass blocks: wick (with a faint depth twin) + body.
+  const n=12, per=Math.max(1,Math.floor(data.length/n));
+  for(let k=0;k<n;k++){const seg=data.slice(k*per,(k+1)*per||undefined);if(!seg.length)continue;const o=seg[0],c=seg[seg.length-1],hi=Math.max(...seg),lo=Math.min(...seg);const up=c>=o;const bx=(k+0.5)/n*plotW, bw=Math.max(5,plotW/n*0.55);const x0=bx-bw/2, x1=bx+bw/2;
+    ctx.save();ctx.strokeStyle=up?'rgba(14,203,129,.6)':'rgba(246,70,93,.6)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(bx+D3X,y(hi)+D3Y);ctx.lineTo(bx+D3X,y(lo)+D3Y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bx,y(hi));ctx.lineTo(bx,y(lo));ctx.stroke();ctx.restore();
+    glassBlock(x0,x1,y(Math.max(o,c)),Math.max(y(Math.min(o,c)),y(Math.max(o,c))+3),up);}
+}else{
+  // Stairway: bucket the series into 28 glass steps, each step's height is
+  // its price, so the tops climb/fall like stairs. Green step = price up
+  // from the previous step, red step = price down.
+  const N=28, per=Math.max(1,Math.ceil(data.length/N));
+  const steps=[];for(let k=0;k<N;k++){const seg=data.slice(k*per,(k+1)*per);if(seg.length)steps.push(seg[seg.length-1]);}
+  const tops=[];
+  steps.forEach((v,i)=>{const x0=i/steps.length*plotW, x1=(i+1)/steps.length*plotW;const up=i===0?v>=data[0]:v>=steps[i-1];glassBlock(x0,Math.max(x0+2,x1-2),y(v),floorY,up);tops.push([x0+(x1-x0)/2,y(v)]);});
+  // Glowing stepped top edge, joining the stair treads in order.
+  ctx.save();ctx.beginPath();tops.forEach((t,i)=>{i?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]);});ctx.strokeStyle='rgba(56,189,248,.9)';ctx.lineWidth=2;ctx.shadowColor='#00e5ff';ctx.shadowBlur=10;ctx.stroke();ctx.restore();
+  // Soft translucent blue wash under the stairs (still see-through).
+  ctx.save();ctx.beginPath();tops.forEach((t,i)=>{i?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]);});ctx.lineTo(plotW,floorY);ctx.lineTo(0,floorY);ctx.closePath();ctx.fillStyle='rgba(56,189,248,.07)';ctx.fill();ctx.restore();
+}
+(function(){const plotW=cv.width-58;const y=v=>cv.height-8-((v-min)/rg)*(cv.height-16);const last=data[data.length-1];ctx.save();ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillStyle='#9aa5b1';[max,min+(max-min)*0.66,min+(max-min)*0.33,min].forEach(v=>{ctx.fillText(priceFmt(v),plotW+6,y(v)+4);});ctx.setLineDash([6,4]);ctx.save();ctx.shadowColor='#00e5ff';ctx.shadowBlur=8;ctx.strokeStyle='rgba(0,229,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y(last));ctx.lineTo(plotW,y(last));ctx.stroke();ctx.restore();ctx.setLineDash([]);ctx.beginPath();ctx.arc(plotW,y(last),6,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#2563eb';ctx.stroke();ctx.fillStyle='#2563eb';ctx.fillRect(plotW+2,y(last)-9,54,18);ctx.fillStyle='#fff';ctx.font='bold 10px sans-serif';ctx.fillText(priceFmt(last),plotW+5,y(last)+4);window._chartAxis={max:max,min:min,last:last,plotW:plotW};ctx.restore();})();
 drawMarkersOnChart(x,data,min,rg,cv,ctx);
 drawTrailOnChart(x,data,min,rg,cv,ctx);
 renderTrail();

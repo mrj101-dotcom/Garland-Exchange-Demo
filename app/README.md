@@ -1,6 +1,6 @@
 # Xgo Exchange — Demo App
 
-**Version v1.9 — Automated Bots & Backtesting (11 Dec 2026).**
+**Version v2.2 — New blue 3D X logo + ad poster (11 Dec 2026).**
 
 > **Renamed 11 Dec 2026:** formerly **Garland Exchange**, renamed to **Xgo Exchange** at Joel's request. Demo only, not a licensed exchange. Name availability / ASIC / trademark check still needed before any real launch — no real money, no real trading, no KYC or custody.
 
@@ -13,7 +13,7 @@ Phone-first Progressive Web App version of the Xgo Exchange demo (formerly Garla
 - A$5,000,000 daily demo withdrawal / deposit limit (demo only — the starting balance is still A$10,000 virtual)
 - 32 AU spot pairs + 6 commodities, AUD only — **not** 350+ crypto, **not** USD/EUR/25+ currencies, **not** real trading
 
-## Full specs — v1.9 (everything we've talked about)
+## Full specs — v2.2 (everything we've talked about)
 
 - **Buy & Sell hero** — big "BUY & SELL" heading on a blue gradient, with a phone-mockup demo chart inside the app. Honest wording: "Buy & sell demo crypto in AUD. 32 AU spot pairs + commodities — demo only." No 350+ / USD / EUR claims.
 - **Simple / Expert mode** — Simple (default): big ▲ Trade Up / ▼ Trade Down, amount, price, P/L, Close. Expert: full pro layout — charts, Buy/Sell form, Market/Limit demo orders, order-book depth, Short/Long, Pool, Commodities.
@@ -26,7 +26,7 @@ Phone-first Progressive Web App version of the Xgo Exchange demo (formerly Garla
 - **NFTs (demo)** — original demo gallery only: Xgo Gold X, Outback Sun, Iron Helmet, Desert Bloom, Wave Rider, Starlight Roo (simple original shape art, no real artists/collections/copied images, no Ivy/Astiin images). Buy / Sell with virtual funds, no real NFTs, no real blockchain, no real money.
 - **Xgo Trail (unique to Xgo)** — your demo trades leave numbered dots on the chart, joined in order with a dashed gold line (trade 1, 2, 3…), plus a Trail list showing each trade in order with entry price and whether it is up or down now.
 - **Buy / Sell markers + High / Low dots** — green ▲ Buy and red ▼ Sell markers on the chart at the exact trade price/time, plus a marker list; gold ● High dot on your highest demo trade and blue ● Low dot on your lowest, with a High/Low summary under the chart.
-- **Charts** — bright blue line chart with gradient fill, price axis on the right, dashed current-price line and current-price dot. Ranges: **● LIVE, 15M, 1H, 8H, 24H, 1D, 7D, 1W, 30D, 1M**. Chart types: **Line / Candles** (demo candles). Tap the chart to see the price at that point.
+- **Charts — 3D stairway, transparent** — the chart is a 3D stairway: price climbs and falls as see-through glass steps, each step with a glowing top face (the tread), a translucent front face and a darker side face, extruded up-right, over a faint 3D floor grid — so the electric-blue Xgo background shows through behind the chart. Green step = price up from the previous step, red step = price down. Candles mode draws the same glass steps as 3D candle blocks with depth-offset wicks. Glowing electric-blue current-price line, price axis on the right, dashed current-price line and current-price dot. Ranges: **● LIVE, 15M, 1H, 8H, 24H, 1D, 7D, 1W, 30D, 1M**. Chart types: **Line / Candles** (demo candles). Tap the chart to see the price at that point. Buy/Sell markers, High/Low dots and Xgo Trail dots stay aligned to the steps.
 - **Market / Limit + order book** — Expert mode: Buy/Sell tabs, Market / Limit demo order types (limit orders sit pending and auto-fill when the price reaches the limit), and an order-book-style demo depth list (5 asks / 5 bids around the current price, clearly labelled demo depth, not a real order book).
 - **DCA** — dollar-cost averaging, Long-term by default: pick a coin, amount and frequency (daily / weekly / monthly, demo), due buys run when the app opens, with a "Run due DCA buys now" button.
 - **Price alerts** — set a price alert (tagged Short/Long), checked against the live 1-second price; triggering shows a banner, plays a beep and vibrates the phone. Active / Triggered lists.
@@ -34,7 +34,8 @@ Phone-first Progressive Web App version of the Xgo Exchange demo (formerly Garla
 - **A$5,000,000 daily demo limit** — withdrawals and deposits, demo only; starting balance stays A$10,000 virtual.
 - **A$10,000 virtual funds** — simulated trading with a 0.30% demo fee per trade; Quick Trade A$25 / $50 / $100 / $500; withdrawal simulation (AUD PayID/BSB or crypto to a demo address, pending → completed in a few seconds).
 - **3D electric-blue Xgo background screensaver** — CSS only, no libraries/images: a large transparent gold 3D ✕ logo, slowly rotating in 3D and drifting across the background like a screensaver (72s), with a futuristic grid + particles and an electric-blue (#00e5ff / #0099ff) lightning glow flickering around it. Opacity ~11%, behind all content, never blocks taps, text stays readable. `prefers-reduced-motion` disables the animation.
-- **Xgo branding v1.9** — ✕ XGO EXCHANGE header, gold X icons (192/512/maskable), manifest name "Xgo Exchange", DEMO · VIRTUAL FUNDS label throughout, dark theme, phone-first 100dvh layout, bottom nav, 44px+ touch buttons, "Check for update" button in the footer.
+- **Top Performers & round coin icons (v2.2)** — Markets has a Top Performers card with Trending / New / Gainers / Losers tabs (top 5 each, coin icon + pair + name + AUD price + 24h % in green/red, tap a row to trade it). Every coin has an original round coloured CSS icon — a coloured disc with the coin's symbol letter (e.g. Bitcoin orange, Ethereum blue, Dogecoin gold) — no copied logos, no external images. AUD only, demo only.
+- **Xgo branding v2.2** — new logo: a glowing electric-blue 3D X floating above a glowing pedestal (original design, in the style of a glowing 3D emblem on a lit platform — an X, not a copied logo), as an inline SVG in the header and as the blue X app icons (192/512/maskable). Manifest name "Xgo Exchange", DEMO · VIRTUAL FUNDS label throughout, dark theme, phone-first 100dvh layout, bottom nav, 44px+ touch buttons, "Check for update" button in the footer. Ad poster `xgo-ad-poster.png` (portrait, 1120×2240) uses the same blue 3D X on a pedestal with "XGO EXCHANGE" and "Fast, Simple and Reliable." — demo only, A$10,000 virtual funds, no real money, no licensed/registered claims.
 
 ## Short-term vs Long-term (demo)
 
@@ -57,7 +58,7 @@ Note: the app must be served over HTTP(S) for the service worker and install pro
 
 ## Seeing an old version? (cache fix, v1.3+)
 
-The old service worker (v1) cached the app shell, so an installed / previously-opened copy kept showing the old version. v1.3+ fixes this: the service worker always fetches `index.html` from the network first, falling back to cache only when offline. If you still see an old version (no "v1.9" tag in the header, no Buy & Sell hero):
+The old service worker (v1) cached the app shell, so an installed / previously-opened copy kept showing the old version. v1.3+ fixes this: the service worker always fetches `index.html` from the network first, falling back to cache only when offline. If you still see an old version (no "v2.2" tag in the header, no Buy & Sell hero):
 
 1. In the app, tap **Check for update** in the footer, then reload.
 2. Or close the app fully (swipe it away from recent apps) and reopen it from the link — use the `?v=1.8` link to force a fresh copy.
