@@ -1,6 +1,6 @@
 # Garland Exchange — Demo App
 
-**Version v1.3 — Pool + Commodities + Short/Long (11 Dec 2026).**
+**Version v1.4 — Short/Long bottom nav (11 Dec 2026).** The bottom nav now has 7 icons: ⚡ Short, 🌱 Long, Markets, Wallet, Alerts, Tax & Reports, Pool. Short opens Trade in Short-term mode (1H chart); Long opens Trade in Long-term mode (7D chart, Hold badge). The old single Trade icon is gone — Short/Long replace it.
 
 
 Phone-first Progressive Web App version of the Garland Exchange demo.
@@ -9,9 +9,9 @@ Phone-first Progressive Web App version of the Garland Exchange demo.
 - AUD spot only — no futures, no leverage, no tokenised stocks, no privacy coins
 - Live AUD prices from CoinGecko (45s refresh, 1-second ticking between), clearly labelled demo prices if CoinGecko is unavailable
 - A$10,000 virtual funds, shared with the web demo (`localStorage` key `garland_exchange_v1`) — balances carry over between the demo site and the app
-- Tabs: Trade, Markets, Wallet, Alerts, Tax & Reports, Pool (6 tabs)
+- Tabs: ⚡ Short, 🌱 Long, Markets, Wallet, Alerts, Tax & Reports, Pool (7 bottom-nav icons; Short/Long open Trade in that mode)
 - Quick Trade (A$25 / $50 / $100 / $500), simulated Buy/Sell with a 0.30% demo fee
-- Withdrawal simulation: AUD via PayID/BSB or crypto to a demo address, pending → completed, A$5,000 daily demo limit
+- Withdrawal simulation: AUD via PayID/BSB or crypto to a demo address, pending → completed, A$5,000,000 daily demo limit
 - Price alerts checked against the live 1-second price
 - Tax & Reports with CSV export (demo record only, not tax advice)
 
